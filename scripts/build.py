@@ -155,8 +155,10 @@ def main():
             seen.add(r["full_name"]); repos.append(r)
 
     # terminal repo: follow whatever repo actually carries the terminal today
-    term = sorted([r for r in repos if any(k in r["name"].lower() for k in KEY)],
-                  key=lambda r: r.get("pushed_at") or "", reverse=True)
+    def _rank(r):
+        n = r["name"].lower()
+        return (3 if "terminal" in n else (2 if "shesha" in n else 1), r.get("pushed_at") or "")
+    term = sorted([r for r in repos if any(k in r["name"].lower() for k in KEY)], key=_rank, reverse=True)
     if term:
         r0 = term[0]
         repo_state = {"exists": True, "name": r0["name"], "url": r0.get("html_url"),
@@ -206,8 +208,9 @@ def main():
         tree, tcode = gh("/repos/%s/%s/git/trees/%s?recursive=1" % (OWNER, name, br))
         paths = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"] if isinstance(tree, dict) else []
         if tcode != 200:
-            scan.append({"name": name, "language": r.get("language"), "files": None,
-                         "pushed_at": r.get("pushed_at"), "note": "tree not readable"})
+            note = "empty repo, no commits yet" if tcode in (404, 409) else "tree not readable with this token"
+            scan.append({"name": name, "language": r.get("language"), "files": 0,
+                         "pushed_at": r.get("pushed_at"), "note": note})
             continue
         code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT and "/." not in x]
         scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),

@@ -1,0 +1,121 @@
+{
+  "blocks": [
+    {
+      "id": "krypto-shesha",
+      "name": "Krypto Shesha — institutional terminal",
+      "todos": ["todo-01MARE97EHA50Q20PGWNDDF89Q"],
+      "repos": ["krypto-shesha"],
+      "urls": [
+        {"label": "terminal", "url": "https://dakshpanchal22.github.io/krypto-shesha/terminal/"},
+        {"label": "engine", "url": "https://krypto-shesha-engine.dakshp5455.workers.dev/"}
+      ]
+    },
+    {
+      "id": "trading-algo",
+      "name": "Futures algo — Delta demo",
+      "todos": ["todo-01MAR9NPGS7XHNA61QM6FFZAKX", "todo-01MAP65V1SBGTZ2GEDMQ7QEYJF", "todo-01MA3TS6EB2CQ4DR2F03CQ2Q88"],
+      "repos": ["trend-algo"],
+      "urls": []
+    },
+    {
+      "id": "ghc-clinic",
+      "name": "GHC clinic site (first paying client)",
+      "todos": [
+        "todo-01M9ADK7SHWET6T86WDAP8EFAP",
+        "todo-01MACEB433YQAZW0W63JWM1NQH",
+        "todo-01MA6DFF54QFC9ZP5EQ42FPDW0",
+        "todo-01M9HK6040XSZEKTR7DF96VVQV",
+        "todo-01MA6Q0TPRC48FCXC3311GS6JD",
+        "todo-01MA6T1DG8TB7PJ90B9XCB07XZ",
+        "todo-01MA6R5QMMZPX55V5N7DDYX3G1",
+        "todo-01MA6Y9HB7H9DWYE6VP5DM17M5"
+      ],
+      "repos": ["best-natural-morphosis"],
+      "urls": [
+        {"label": "site", "url": "https://ghchomeo.vercel.app/"},
+        {"label": "site (alt)", "url": "https://best-natural-morphosis.vercel.app/"}
+      ]
+    },
+    {
+      "id": "money",
+      "name": "Rs 15–20k a month — plan and outreach",
+      "todos": ["todo-01MAPR3PMSDS1TAXB22EVRVMCT"],
+      "repos": [],
+      "urls": []
+    },
+    {
+      "id": "jobs",
+      "name": "Jobs and internships",
+      "todos": [
+        "todo-01MAGF3XKSYT1EY0XZ2MBCZQVC",
+        "todo-01M9YA0TN71XA9M0QDBTZXQ395",
+        "todo-01MA6SP2WTBBMBZ3WVBMBGZKRH",
+        "todo-01MA9PSQDM7K0WBWV9N7J98ZM5",
+        "todo-01MAGEJ89KJB4YRSSY6QSJZJJC"
+      ],
+      "repos": [],
+      "urls": []
+    },
+    {
+      "id": "study",
+      "name": "Study — maths roadmap and UPSC",
+      "todos": ["todo-01MAR97PXEF8F8YTKMC8ETHTFD", "todo-01MACPNSXEQ8KQQGYBQH995Q4F", "todo-01MAPP60TD53QZHQFW37W0VP4V", "todo-01MA94XZNDHSX68Y02PVSNQS8S", "todo-01MA95ANR34XX08WRPXYQT4AMY"],
+      "repos": [],
+      "urls": []
+    },
+    {
+      "id": "gpt-of-india",
+      "name": "GPT of India — Indic model from scratch",
+      "todos": ["todo-01MAK6JP4P0HM5YKQ0FT224NSN"],
+      "repos": [],
+      "urls": []
+    },
+    {
+      "id": "other",
+      "name": "Other threads",
+      "compact": true,
+      "todos": [
+        "todo-01M9WDBZ5TXWDWWES597RJ1T34",
+        "todo-01M9WND0TK95VEQ0NRZYQ084WH",
+        "todo-01M9HYQ8EVT9N6HPXCR52HJ267",
+        "todo-01MA16STJBYHQ7Y41Y9YJY9R1C",
+        "todo-01M9YD640CKXFPWP0R558GFZSN",
+        "todo-01M9ZHQRZPKZD5AW98TY7YMGQ6",
+        "todo-01M9A823SW14EH4T8RQFRYDR7C",
+        "todo-01M9B32TGTG0Z43RK40QSSF415"
+      ],
+      "repos": ["vnyou-pos"],
+      "urls": [
+        {"label": "cafe POS", "url": "https://vnyou-pos.dakshp5455.workers.dev/"},
+        {"label": "YouTube short", "url": "https://youtube.com/shorts/HEhWDVFUPc0"}
+      ]
+    }
+  ],
+  "asks": [
+    {
+      "text": "RWS test — 15 minutes on the laptop, link in last night's message. No VPN, one sitting.",
+      "since": "2026-12-26T10:38:00+05:30",
+      "why": "up to $6/hour, about 30k a month at 15 hours a week. Expires."
+    },
+    {
+      "text": "Internshala: open any job, press Apply, get past the resume page.",
+      "since": "2026-12-26T10:38:00+05:30",
+      "why": "two minutes, unblocks six applications including EvoNexis at 17–29k a month."
+    },
+    {
+      "text": "Oblytech form — ten minutes, needs your resume uploaded.",
+      "since": "2026-12-26T10:26:00+05:30",
+      "why": "the only real shortlist you have right now. 10k a month, six months."
+    },
+    {
+      "text": "Apna voice projects — say yes or no on them using your voice.",
+      "since": "2026-12-26T10:26:00+05:30",
+      "why": "500 rupees an hour, the best rate in front of you. Consent is your call."
+    },
+    {
+      "text": "20 WhatsApp messages, tonight 6:30–7:30.",
+      "since": "2026-12-26T10:38:00+05:30",
+      "why": "the one thing on the list that pays in cash instead of a reply."
+    }
+  ]
+}

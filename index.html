@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0D">
+<title>Work Status</title>
+<style>
+:root{
+  --bg:#0A0B0D; --panel:#111318; --panel2:#15181E; --line:#20262E;
+  --ink:#E9ECEF; --muted:#8B949E; --dim:#5B6470;
+  --done:#33C481; --active:#F0B429; --blocked:#E5484D; --wait:#9B7BF0; --nodata:#5B6470;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:0 0 56px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand h1{white-space:nowrap;font-size:15px;letter-spacing:.18em;font-weight:700;margin:0;text-transform:uppercase}
+.brand span{font-size:11px;color:var(--dim);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:3px;white-space:nowrap;display:flex;align-items:center;gap:7px;background:var(--panel)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--done);flex:0 0 auto}
+.dot.stale{background:var(--blocked)}
+.dot.warn{background:var(--active)}
+
+.banner{display:none;margin:12px 0 0;border:1px solid var(--blocked);background:#1A0F10;color:#F2B8B8;padding:10px 12px;border-radius:3px;font-size:13px;line-height:1.45}
+.banner.on{display:block}
+.banner b{color:#FF8A8A}
+
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:28px 0 10px;font-weight:700;display:flex;align-items:center;gap:9px}
+h2.sec .n{font-family:var(--mono);color:var(--muted);letter-spacing:0;font-size:11px;border:1px solid var(--line);padding:1px 6px;border-radius:2px}
+
+/* waiting on him */
+.wait{border:1px solid var(--line);border-left:3px solid var(--wait);background:var(--panel);border-radius:3px;overflow:hidden}
+.wait .item{display:flex;gap:12px;padding:13px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.wait .item:first-child{border-top:0}
+.wait .body{flex:1;min-width:0}
+.wait .t{font-size:14.5px;line-height:1.4;font-weight:550}
+.wait .w{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.wait .item.old{opacity:.5}
+.wait .age{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;padding-top:2px}
+
+/* agents */
+.ag{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden}
+.ag .row{display:flex;gap:12px;padding:11px 14px;border-top:1px solid var(--line);align-items:center}
+.ag .row:first-child{border-top:0}
+.ag .nm{font-size:13.5px;font-weight:600;min-width:150px;flex:0 0 auto}
+.ag .doing{font-size:12.5px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag .when{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap}
+.ag .st{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+.ag .st.working{background:var(--active)}
+@media(max-width:700px){.ag .nm{min-width:0;flex:1}.ag .doing{display:none}}
+@media(max-width:560px){.brand span{display:none}}
+
+/* blocks */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:880px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:14.5px;margin:0;line-height:1.3;font-weight:650;letter-spacing:.01em}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:2px;white-space:nowrap;border:1px solid;flex:0 0 auto}
+.pill.done{color:var(--done);border-color:#1E4A38;background:#0E1A15}
+.pill.active{color:var(--active);border-color:#4A3A12;background:#1A1509}
+.pill.blocked{color:var(--blocked);border-color:#4A1E20;background:#1A0F10}
+.pill.waiting{color:var(--wait);border-color:#332B52;background:#131022}
+.pill.idle,.pill.queued{color:var(--muted);border-color:var(--line);background:var(--panel2)}
+.pill.nodata{color:var(--nodata);border-color:var(--line);background:var(--panel2)}
+.head{font-size:13px;line-height:1.5;color:#CDD3D9;border-left:2px solid var(--line);padding-left:10px}
+.head .at{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:5px}
+.cols{display:grid;grid-template-columns:1fr;gap:9px;margin-top:2px}
+@media(min-width:560px){.cols{grid-template-columns:1fr 1fr}}
+.col{min-width:0}
+.col .lab{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px;display:flex;gap:6px;align-items:center}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{font-size:12.5px;line-height:1.4;color:#C3CAD1;padding:3px 0 3px 10px;position:relative;border-top:1px solid rgba(32,38,46,.6)}
+.col li:first-child{border-top:0}
+.col li:before{content:"";position:absolute;left:0;top:9px;width:3px;height:3px;background:var(--dim);border-radius:50%}
+.col li .m{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px}
+.empty{font-size:12px;color:var(--dim);font-style:italic}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+.foot .lch{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.foot a{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot a:hover{color:var(--ink)}
+.foot .dead{font-family:var(--mono);font-size:10.5px;color:#4A3236;text-decoration:line-through}
+
+/* compact list */
+.list{border:1px solid var(--line);background:var(--panel);border-radius:3px;overflow:hidden}
+.list .row{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.list .row:first-child{border-top:0}
+.list .nm{font-size:13px;font-weight:600;flex:0 0 190px}
+.list .hd{font-size:12.5px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.list .when{font-family:var(--mono);font-size:10.5px;color:var(--dim);white-space:nowrap}
+@media(max-width:700px){.list .nm{flex:1}.list .when{display:none}}
+
+footer.page{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:11.5px;line-height:1.6}
+footer.page .legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+footer.page .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.mono{font-family:var(--mono)}
+.skeleton{color:var(--dim);font-family:var(--mono);font-size:12px;padding:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <div class="brand">
+      <h1>Work Status</h1>
+      <span>Krypto Shesha · Shesha Fintech and AI</span>
+    </div>
+    <div class="chip" id="fresh"><span class="dot" id="freshdot"></span><span id="freshtext">loading</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="banner"></div>
+  <div id="app"><div class="skeleton">reading data.json…</div></div>
+
+  <footer class="page">
+    <div class="legend">
+      <span><i style="background:var(--done)"></i>done</span>
+      <span><i style="background:var(--active)"></i>in progress</span>
+      <span><i style="background:var(--blocked)"></i>blocked</span>
+      <span><i style="background:var(--wait)"></i>waiting on you</span>
+      <span><i style="background:var(--dim)"></i>idle / queued</span>
+      <span><i style="background:var(--nodata)"></i>no data</span>
+    </div>
+    <div>Every block is generated from the live tracker, the agent list and the repositories. Nothing on this page is typed by hand. The generator runs every 3 hours; if it stops, the page says so at the top instead of pretending the state is current.</div>
+    <div class="mono" id="geninfo"></div>
+  </footer>
+</div>
+
+<script>
+const STATUS_LABEL = {done:"done",active:"in progress",blocked:"blocked",waiting:"waiting on you",idle:"idle",queued:"queued",nodata:"no data"};
+let DATA = null;
+
+function h(tag, cls, text){
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(text !== undefined && text !== null) el.textContent = text;
+  return el;
+}
+function mins(m){
+  if(m === null || m === undefined) return "—";
+  if(m < 1) return "just now";
+  if(m < 90) return Math.round(m) + " min";
+  if(m < 2880) return Math.round(m/60) + " h";
+  return Math.round(m/1440) + " d";
+}
+function agoISO(iso){
+  if(!iso) return null;
+  const t = Date.parse(iso);
+  if(isNaN(t)) return null;
+  return (Date.now() - t)/60000;
+}
+function trim(s, n){ s = (s||"").replace(/\s+/g," ").trim(); return s.length>n ? s.slice(0,n-1)+"…" : s; }
+
+function render(){
+  const app = document.getElementById("app");
+  app.textContent = "";
+  const c = DATA.counts || {};
+
+  // waiting on him
+  const wait = DATA.waiting_on_you || [];
+  const h2w = h("h2","sec","Waiting on you");
+  h2w.appendChild(h("span","n", String(wait.length)));
+  app.appendChild(h2w);
+  const box = h("div","wait");
+  if(!wait.length){
+    box.appendChild(Object.assign(h("div","item"),{})).appendChild(h("div","body")).appendChild(h("div","empty","nothing tracked as yours right now"));
+  }
+  wait.forEach(w=>{
+    const it = h("div","item" + ((w.age_minutes||0) > 10080 ? " old" : ""));
+    const b = h("div","body");
+    b.appendChild(h("div","t", w.text));
+    if(w.why) b.appendChild(h("div","w", w.why));
+    it.appendChild(b);
+    it.appendChild(h("div","age", mins(w.age_minutes)));
+    box.appendChild(it);
+  });
+  app.appendChild(box);
+
+  // agents
+  const ag = DATA.agents || [];
+  const working = ag.filter(a=>a.state==="working");
+  const h2a = h("h2","sec","Agents");
+  h2a.appendChild(h("span","n", working.length + " working / " + ag.length));
+  app.appendChild(h2a);
+  const agb = h("div","ag");
+  if(!ag.length) agb.appendChild(h("div","row")).appendChild(h("div","empty","no agents visible"));
+  ag.forEach(a=>{
+    const r = h("div","row");
+    const st = h("span","st" + (a.state==="working"?" working":""));
+    r.appendChild(st);
+    r.appendChild(h("div","nm", a.name));
+    r.appendChild(h("div","doing", trim(a.doing, 130)));
+    r.appendChild(h("div","when", a.age_minutes === null ? "no report" : mins(a.age_minutes) + " ago"));
+    agb.appendChild(r);
+  });
+  app.appendChild(agb);
+
+  // blocks
+  const blocks = (DATA.blocks||[]).filter(b=>!b.compact);
+  const h2b = h("h2","sec","Workstreams");
+  h2b.appendChild(h("span","n", String(blocks.length)));
+  app.appendChild(h2b);
+  const grid = h("div","grid");
+  blocks.forEach(b=>{
+    const card = h("div","card");
+    const top = h("div","top");
+    top.appendChild(h("h3","", b.name));
+    const pill = h("span","pill " + (b.status||"nodata"), STATUS_LABEL[b.status] || b.status || "no data");
+    top.appendChild(pill);
+    card.appendChild(top);
+
+    if(b.headline && b.headline.text){
+      const hd = h("div","head", trim(b.headline.text, 230));
+      hd.appendChild(h("span","at", "last report " + mins(b.headline.age_minutes) + " ago · " + b.headline.todo));
+      card.appendChild(hd);
+    } else {
+      card.appendChild(h("div","head", "no report on record for this workstream"));
+    }
+
+    const cols = h("div","cols");
+    // done
+    const cd = h("div","col");
+    cd.appendChild(h("div","lab","Done (" + (b.done||[]).length + ")"));
+    if((b.done||[]).length){
+      const ul = h("ul");
+      b.done.slice(0,4).forEach(d=>{
+        const li = h("li", null, d.title);
+        li.appendChild(h("span","m", mins(d.age_minutes) + " ago"));
+        ul.appendChild(li);
+      });
+      cd.appendChild(ul);
+    } else cd.appendChild(h("div","empty","no closed items in the tracker"));
+    cols.appendChild(cd);
+
+    // open / next
+    const co = h("div","col");
+    co.appendChild(h("div","lab","Open (" + (b.open||[]).length + ")"));
+    if((b.open||[]).length){
+      const ul = h("ul");
+      b.open.slice(0,5).forEach(o=>{
+        const li = h("li", null, o.title);
+        li.appendChild(h("span","m", (o.owner==="user"?"yours":"agent") + " · " + mins(o.age_minutes) + " open"));
+        ul.appendChild(li);
+      });
+      co.appendChild(ul);
+    } else co.appendChild(h("div","empty","nothing open"));
+    cols.appendChild(co);
+    card.appendChild(cols);
+
+    const ft = h("div","foot");
+    ft.appendChild(h("span","lch","last change " + mins(b.last_change_age_minutes) + " ago"));
+    (b.repos||[]).forEach(r=>{
+      if(r.ok) ft.appendChild(h("a", null, r.name)).href = r.url;
+      else ft.appendChild(h("span","dead", r.name + " (not visible)"));
+    });
+    (b.links||[]).forEach(l=>{
+      if(l.ok){ const a = h("a", null, l.label); a.href = l.url; a.target="_blank"; a.rel="noopener"; ft.appendChild(a); }
+      else ft.appendChild(h("span","dead", l.label + " (down)"));
+    });
+    card.appendChild(ft);
+    grid.appendChild(card);
+  });
+  app.appendChild(grid);
+
+  // other threads
+  const other = (DATA.blocks||[]).find(b=>b.compact);
+  if(other){
+    const h2o = h("h2","sec","Other threads");
+    h2o.appendChild(h("span","n", String((other.open||[]).length + (other.done||[]).length)));
+    app.appendChild(h2o);
+    const list = h("div","list");
+    const rows = [];
+    (other.open||[]).forEach(o=>rows.push({name:o.title, hd:"open · " + (o.owner==="user"?"yours":"agent"), m:o.age_minutes, st:"open"}));
+    (other.done||[]).forEach(d=>rows.push({name:d.title, hd:"closed", m:d.age_minutes, st:"done"}));
+    rows.sort((a,b)=>a.m-b.m);
+    rows.forEach(r=>{
+      const row = h("div","row");
+      const dot = h("span","st");
+      dot.style.cssText = "width:6px;height:6px;border-radius:50%;flex:0 0 auto;margin-top:5px;background:" + (r.st==="done"?"var(--done)":"var(--dim)");
+      row.appendChild(dot);
+      row.appendChild(h("div","nm", trim(r.name, 60)));
+      row.appendChild(h("div","hd", r.hd));
+      row.appendChild(h("div","when", mins(r.m) + " ago"));
+      list.appendChild(row);
+    });
+    if(!rows.length) list.appendChild(h("div","row")).appendChild(h("div","empty","no data"));
+    app.appendChild(list);
+  }
+
+  // freshness
+  const age = agoISO(DATA.generated_at);
+  const stale = age === null || age > (DATA.stale_after_minutes || 300);
+  const dot = document.getElementById("freshdot");
+  const txt = document.getElementById("freshtext");
+  dot.className = "dot" + (stale ? " stale" : "");
+  txt.textContent = "refreshed " + mins(age) + " ago";
+  const banner = document.getElementById("banner");
+  if(stale){
+    banner.className = "banner on";
+    banner.textContent = "";
+    banner.appendChild(h("b","STALE. "));
+    banner.appendChild(document.createTextNode("The generator last ran " + mins(age) + " ago (" + (DATA.generated_at_ist||"?") + "), past its " + Math.round((DATA.stale_after_minutes||300)/60) + "-hour limit. What you see below is that old."));
+  } else {
+    banner.className = "banner";
+  }
+  document.getElementById("geninfo").textContent =
+    "generated " + (DATA.generated_at_ist||"?") + " · " + (DATA.counts.open_todos||0) + " open tracker items · " +
+    (DATA.counts.agents_working||0) + " agents working · " + (DATA.counts.urls_ok||0) + "/" + (DATA.counts.urls_checked||0) + " links reachable" +
+    ((DATA.errors&&DATA.errors.length) ? " · source warnings: " + DATA.errors.join("; ") : "");
+}
+
+function boot(){
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+    .then(r=>{ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(d=>{ DATA = d; render(); })
+    .catch(e=>{
+      const banner = document.getElementById("banner");
+      banner.className = "banner on";
+      banner.textContent = "CANNOT REACH data.json (" + e.message + "). This page is not showing current state.";
+      document.getElementById("freshtext").textContent = "no data";
+      document.getElementById("freshdot").className = "dot stale";
+    });
+}
+boot();
+setInterval(()=>{ if(DATA) render(); }, 60000);
+</script>
+</body>
+</html>

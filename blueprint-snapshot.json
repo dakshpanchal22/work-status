@@ -1,6 +1,14 @@
 {
- "scanned_at": "12:03 IST",
- "repos": [],
+ "scanned_at": "13:14 IST",
+ "repos": [
+  {
+   "name": "shesha-terminal",
+   "language": "TypeScript",
+   "files": 8,
+   "pushed_at": "2026-12-26T07:39:05Z",
+   "url": "https://github.com/dakshpanchal22/shesha-terminal"
+  }
+ ],
  "modules": [
   {
    "name": "Order flow",

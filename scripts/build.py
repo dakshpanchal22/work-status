@@ -122,6 +122,7 @@ def load_renders():
 
 
 def main():
+    KEY = ("krypto", "shesha", "terminal")
     todos = load_renders()
     try:
         tasks = json.load(open("/tmp/dash/tasks.json"))
@@ -142,14 +143,28 @@ def main():
                            "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle"})
     agents.sort(key=lambda x: x["last_active"] or "", reverse=True)
 
-    # terminal repo
-    repo, code = gh("/repos/%s/krypto-shesha" % OWNER)
-    if code == 200 and repo.get("full_name"):
-        repo_state = {"exists": True, "url": repo["html_url"], "pushed_at": repo.get("pushed_at"),
-                      "note": "public" if not repo.get("private") else "private"}
+    # every repo he owns, for the blueprint and the terminal-repo lookup
+    listing, _ = gh("/user/repos?per_page=100&affiliation=owner")
+    repos, seen = [], set()
+    for r in (listing if isinstance(listing, list) else []):
+        if r.get("full_name") and r["full_name"] not in seen:
+            seen.add(r["full_name"]); repos.append(r)
+    anon, _ = gh_anon("/users/%s/repos?per_page=100" % OWNER)
+    for r in (anon if isinstance(anon, list) else []):
+        if r.get("full_name") and r["full_name"] not in seen:
+            seen.add(r["full_name"]); repos.append(r)
+
+    # terminal repo: follow whatever repo actually carries the terminal today
+    term = sorted([r for r in repos if any(k in r["name"].lower() for k in KEY)],
+                  key=lambda r: r.get("pushed_at") or "", reverse=True)
+    if term:
+        r0 = term[0]
+        repo_state = {"exists": True, "name": r0["name"], "url": r0.get("html_url"),
+                      "pushed_at": r0.get("pushed_at"),
+                      "note": "tracked repo; the original krypto-shesha repo was deleted 21-26 Dec and its restore window closes around late March 2027"}
     else:
-        repo_state = {"exists": False, "url": None, "pushed_at": None,
-                      "note": "deleted; GitHub keeps a deleted repo restorable for 90 days, so the window closes around late March 2027"}
+        repo_state = {"exists": False, "name": "none", "url": None, "pushed_at": None,
+                      "note": "no terminal repo found; the original krypto-shesha repo was deleted and its restore window closes around late March 2027"}
 
     deploy_url = "https://krypto-shesha.vercel.app/"
     engine_url = "https://krypto-shesha-engine.dakshp5455.workers.dev/"
@@ -159,6 +174,8 @@ def main():
     breakage = []
     if not repo_state["exists"]:
         breakage.append("terminal source is gone: repo deleted, no local copy")
+    elif (repo_state.get("note") or "").startswith("tracked"):
+        pass
     if not deploy_ok:
         breakage.append("primary host not serving")
 
@@ -181,16 +198,6 @@ def main():
     }
     CODE_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".sql", ".c", ".cpp", ".h", ".java", ".toml"}
     KEY = ("krypto", "shesha", "terminal")
-
-    listing, _ = gh("/user/repos?per_page=100&affiliation=owner")
-    repos, seen = [], set()
-    for r in (listing if isinstance(listing, list) else []):
-        if r.get("full_name") and r["full_name"] not in seen:
-            seen.add(r["full_name"]); repos.append(r)
-    anon, _ = gh_anon("/users/%s/repos?per_page=100" % OWNER)
-    for r in (anon if isinstance(anon, list) else []):
-        if r.get("full_name") and r["full_name"] not in seen:
-            seen.add(r["full_name"]); repos.append(r)
 
     terminal = [r for r in repos if any(k in r["name"].lower() for k in KEY)]
     scan, evidence = [], {m["name"]: [] for m in json.load(open(os.path.join(ROOT, "plan.json")))["modules"]}

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Build data.json for the work-status page from real sources.
+"""Build data.json for the Krypto Shesha build-state page.
 
-Inputs (written by the collector in the tools box, copied into this box):
-  /tmp/dash/open_todos.json   tools todos list --json
-  /tmp/dash/renders.ndjson    one tools todos get --include all per todo
-  /tmp/dash/tasks.json        tools tasks list --with-cost --json
-Plus config.json (block definitions) next to this script.
-Network: GitHub API for repo state, HTTP check for each configured URL.
+Live sources only. The plan itself lives in plan.json and is not regenerated.
+  /tmp/dash/renders.ndjson   tools todos get, one JSON per todo (collector)
+  /tmp/dash/tasks.json       tools tasks list --with-cost (collector)
+  GitHub API                 repo state for the terminal
+  HTTP checks                the live hosts
 """
-import json, os, re, sys, time, urllib.request, urllib.error, datetime as dt
+import json, os, re, urllib.request, urllib.error, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -16,6 +15,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(dt.timezone.utc)
 OWNER = "dakshpanchal22"
 TOKEN_PATH = "/home/sandbox/.vault/github-fine-grained-token-for-best-natural-morphosis-bcd913/password"
+CTO_TODO = "todo-01MARE97EHA50Q20PGWNDDF89Q"
 errors = []
 
 
@@ -35,18 +35,14 @@ def parse_todo_ts(s):
 
 
 def parse_iso(s):
-    if not s:
-        return None
     try:
         return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
+    except Exception:
         return None
 
 
 def age_minutes(t):
-    if not t:
-        return None
-    return round((NOW - t).total_seconds() / 60.0)
+    return None if not t else round((NOW - t).total_seconds() / 60.0)
 
 
 def iso(t):
@@ -56,8 +52,7 @@ def iso(t):
 def http_ok(url, timeout=12):
     for method in ("HEAD", "GET"):
         try:
-            req = urllib.request.Request(url, method=method,
-                                         headers={"User-Agent": "Mozilla/5.0 work-status"})
+            req = urllib.request.Request(url, method=method, headers={"User-Agent": "Mozilla/5.0 krypto-shesha-status"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.status < 400
         except urllib.error.HTTPError as e:
@@ -75,23 +70,25 @@ def gh(path):
         with open(TOKEN_PATH) as f:
             token = f.read().strip()
     except OSError:
-        pass
+        errors.append("no github token available")
     req = urllib.request.Request("https://api.github.com" + path,
                                  headers={"Accept": "application/vnd.github+json",
                                           "Authorization": "Bearer " + token,
-                                          "User-Agent": "work-status"})
+                                          "User-Agent": "krypto-shesha-status"})
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
-            return json.load(r)
+            return json.load(r), r.status
+    except urllib.error.HTTPError as e:
+        return {}, e.code
     except Exception as e:
-        return {"_error": str(e)}
+        return {"_error": str(e)}, 0
 
 
 def load_renders():
-    todos = {}
+    out = {}
     path = "/tmp/dash/renders.ndjson"
     if not os.path.exists(path):
-        return todos
+        return out
     with open(path) as f:
         for line in f:
             line = line.strip()
@@ -105,166 +102,75 @@ def load_renders():
             upd = re.findall(r'<update at="([^"]+)" by="[^"]*">(.*?)</update>', render, re.S)
             updates = [{"at": parse_todo_ts(a), "text": re.sub(r"\s+", " ", b).strip()} for a, b in upd]
             updates.sort(key=lambda u: u["at"] or dt.datetime.min.replace(tzinfo=IST), reverse=True)
-            desc = re.search(r"<description>\n(.*?)\n</description>", render, re.S)
-            todos[t["id"]] = {
-                "id": t["id"],
-                "title": t.get("title", ""),
-                "status": t.get("status", ""),
-                "owner": t.get("owner", ""),
-                "since": parse_todo_ts(re.search(r'\bsince="([^"]+)"', render).group(1)) if re.search(r'\bsince="([^"]+)"', render) else None,
-                "owner_since": parse_todo_ts(re.search(r'owner_since="([^"]+)"', render).group(1)) if re.search(r'owner_since="([^"]+)"', render) else None,
-                "description": re.sub(r"\s+", " ", desc.group(1)).strip() if desc else "",
-                "updates": updates,
-            }
-    return todos
+            out[t["id"]] = {"title": t.get("title", ""), "status": t.get("status", ""),
+                            "since": parse_todo_ts((re.search(r'\bsince="([^"]+)"', render) or [None, None])[1]),
+                            "updates": updates}
+    return out
 
 
 def main():
-    cfg = json.load(open(os.path.join(ROOT, "config.json")))
-    renders = load_renders()
+    todos = load_renders()
     try:
         tasks = json.load(open("/tmp/dash/tasks.json"))
     except Exception:
         tasks = {"task_agents": []}
-        errors.append("tasks list unreadable")
-    agents = tasks.get("task_agents") or []
-    if not renders:
-        errors.append("no todo renders collected")
+        errors.append("agent list unreadable")
 
-    agent_by_todo = {}
-    for a in agents:
-        for lt in (a.get("linked_todos") or []):
-            agent_by_todo[lt["id"]] = a
+    # agents attached to the terminal track
+    agents = []
+    for a in (tasks.get("task_agents") or []):
+        linked = [lt["id"] for lt in (a.get("linked_todos") or [])]
+        text = ((a.get("name") or "") + " " + (a.get("task") or "")).lower()
+        if CTO_TODO in linked or "krypto" in (a.get("name") or "").lower():
+            la = parse_iso(a.get("last_active"))
+            agents.append({"name": a.get("name") or "agent",
+                           "doing": (a.get("task") or "").strip().split("\n")[0][:220],
+                           "last_active": iso(la), "age_minutes": age_minutes(la),
+                           "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle"})
+    agents.sort(key=lambda x: x["last_active"] or "", reverse=True)
 
-    repo_cache, url_cache = {}, {}
-    blocks_out = []
-    for b in cfg["blocks"]:
-        items = [renders[i] for i in b["todos"] if i in renders]
-        missing = [i for i in b["todos"] if i not in renders]
-        if missing:
-            errors.append("%s: %d configured todo(s) not returned" % (b["id"], len(missing)))
-        open_items = [t for t in items if t["status"] == "open"]
-        done_items = [t for t in items if t["status"] == "completed"]
-        wait_items = [t for t in open_items if t["owner"] == "user"]
-        active_agents = []
-        for t in open_items:
-            a = agent_by_todo.get(t["id"])
-            if a and a.get("last_active"):
-                la = parse_iso(a["last_active"])
-                if la and (NOW - la).total_seconds() < 7200:
-                    active_agents.append({"name": a.get("name") or "agent", "last_active": iso(la),
-                                          "age_minutes": age_minutes(la)})
-        stamps = [t["since"] for t in items if t["since"]]
-        stamps += [u["at"] for t in items for u in t["updates"][:1] if u["at"]]
-        stamps += [parse_iso(a["last_active"]) for a in agents
-                   if any(lt["id"] in b["todos"] for lt in (a.get("linked_todos") or [])) and a.get("last_active")]
-        repos = []
-        for rn in b.get("repos", []):
-            if rn not in repo_cache:
-                repo_cache[rn] = gh("/repos/%s/%s" % (OWNER, rn))
-            r = repo_cache[rn]
-            if r.get("full_name"):
-                repos.append({"name": rn, "url": r["html_url"], "pushed_at": r.get("pushed_at"),
-                              "private": r.get("private", False), "ok": True})
-                p = parse_iso(r.get("pushed_at"))
-                if p:
-                    stamps.append(p)
-            else:
-                repos.append({"name": rn, "ok": False, "error": r.get("_error") or r.get("message", "not visible")})
-        links = []
-        for u in b.get("urls", []):
-            if u["url"] not in url_cache:
-                url_cache[u["url"]] = http_ok(u["url"])
-            links.append({"label": u["label"], "url": u["url"], "ok": url_cache[u["url"]], "note": u.get("note")})
-        last_change = max([s for s in stamps if s], default=None)
-        newest = None
-        for t in sorted(items, key=lambda x: x["since"] or dt.datetime.min.replace(tzinfo=IST), reverse=True):
-            if t["updates"]:
-                u = t["updates"][0]
-                if newest is None or (u["at"] and newest["at"] and u["at"] > newest["at"]):
-                    newest = {"text": u["text"], "at": u["at"], "todo": t["title"], "todo_id": t["id"]}
-        if newest is None:
-            for t in items:
-                if t["description"] and (newest is None or (t["since"] and newest["at"] and t["since"] > newest["at"])):
-                    newest = {"text": t["description"][:280], "at": t["since"], "todo": t["title"], "todo_id": t["id"]}
-        status = "queued"
-        if any(t.get("blocked") for t in open_items):
-            status = "blocked"
-        elif active_agents:
-            status = "active"
-        elif wait_items and not active_agents:
-            status = "waiting"
-        elif last_change and (NOW - last_change).days >= 5:
-            status = "idle"
-        elif open_items:
-            status = "active" if active_agents else "queued"
-        elif done_items:
-            status = "done"
-        else:
-            status = "nodata"
-        blocks_out.append({
-            "id": b["id"], "name": b["name"], "compact": bool(b.get("compact")),
-            "status": status,
-            "headline": {"text": newest["text"], "at": iso(newest["at"]), "age_minutes": age_minutes(newest["at"]),
-                         "todo": newest["todo"]} if newest else None,
-            "done": [{"title": t["title"], "at": iso(t["since"]), "age_minutes": age_minutes(t["since"])} for t in
-                     sorted(done_items, key=lambda x: x["since"] or dt.datetime.min.replace(tzinfo=IST), reverse=True)],
-            "open": [{"title": t["title"], "owner": t["owner"], "since": iso(t["since"]),
-                      "age_minutes": age_minutes(t["since"])} for t in open_items],
-            "agents": active_agents,
-            "last_change": iso(last_change), "last_change_age_minutes": age_minutes(last_change),
-            "repos": repos, "links": links,
-            "items": len(items), "missing": len(missing),
-        })
+    # terminal repo
+    repo, code = gh("/repos/%s/krypto-shesha" % OWNER)
+    if code == 200 and repo.get("full_name"):
+        repo_state = {"exists": True, "url": repo["html_url"], "pushed_at": repo.get("pushed_at"),
+                      "note": "public" if not repo.get("private") else "private"}
+    else:
+        repo_state = {"exists": False, "url": None, "pushed_at": None,
+                      "note": "deleted; GitHub keeps a deleted repo restorable for 90 days, so the window closes around late March 2027"}
 
-    waiting = []
-    for b in blocks_out:
-        for o in b["open"]:
-            if o["owner"] == "user":
-                waiting.append({"text": o["title"], "why": "tracked as yours, in " + b["name"],
-                                "since": o["since"], "age_minutes": o["age_minutes"], "source": "tracker"})
-    for a in cfg.get("asks", []):
-        t = parse_iso(a["since"])
-        waiting.append({"text": a["text"], "why": a["why"], "since": iso(t),
-                        "age_minutes": age_minutes(t), "source": "today"})
-    waiting.sort(key=lambda w: (w["age_minutes"] if w["age_minutes"] is not None else 10**9))
+    deploy_url = "https://krypto-shesha.vercel.app/"
+    engine_url = "https://krypto-shesha-engine.dakshp5455.workers.dev/"
+    deploy_ok = http_ok(deploy_url)
+    engine_ok = http_ok(engine_url)
 
-    agents_out = []
-    for a in sorted(agents, key=lambda x: x.get("last_active") or "", reverse=True):
-        la = parse_iso(a.get("last_active"))
-        brief = (a.get("task") or "").strip().split("\n")[0][:200]
-        agents_out.append({
-            "name": a.get("name") or "agent",
-            "agent_id": a["agent_id"],
-            "doing": brief,
-            "last_active": iso(la), "age_minutes": age_minutes(la),
-            "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle",
-            "todos": [lt["title"] for lt in (a.get("linked_todos") or [])],
-        })
+    breakage = []
+    if not repo_state["exists"]:
+        breakage.append("terminal source is gone: repo deleted, no local copy")
+    if not deploy_ok:
+        breakage.append("primary host not serving")
 
     data = {
         "generated_at": iso(NOW),
         "generated_at_ist": NOW.astimezone(IST).strftime("%d %b %Y, %I:%M %p IST"),
         "stale_after_minutes": 300,
-        "waiting_on_you": waiting,
-        "agents": agents_out,
-        "blocks": blocks_out,
-        "errors": errors,
-        "counts": {
-            "waiting": len(waiting),
-            "agents_working": sum(1 for a in agents_out if a["state"] == "working"),
-            "blocks": len([b for b in blocks_out if not b["compact"]]),
-            "open_todos": sum(len(b["open"]) for b in blocks_out),
-            "urls_ok": sum(1 for b in blocks_out for l in b["links"] if l["ok"]),
-            "urls_checked": sum(len(b["links"]) for b in blocks_out),
+        "engineering": {
+            "repo": repo_state,
+            "deploy": {"host": "vercel", "url": deploy_url, "ok": deploy_ok},
+            "engine": {"url": engine_url, "ok": engine_ok},
+            "tests": "none — nothing shipped",
+            "build": "v1 in design: scope and data done, architecture next",
+            "breakage": breakage,
+            "checked_at": NOW.astimezone(IST).strftime("%H:%M IST"),
         },
+        "agents": agents,
+        "tracker": {CTO_TODO: {"status": todos.get(CTO_TODO, {}).get("status"),
+                              "last_update": (todos.get(CTO_TODO, {}).get("updates") or [{}])[0].get("text", "")[:300]}},
+        "errors": errors,
     }
     out = os.path.join(ROOT, "data.json")
-    with open(out, "w") as f:
-        json.dump(data, f, indent=1)
-    print("wrote", out, os.path.getsize(out), "bytes;",
-          "waiting", data["counts"]["waiting"], "agents", data["counts"]["agents_working"],
-          "blocks", data["counts"]["blocks"], "errors", errors)
+    json.dump(data, open(out, "w"), indent=1)
+    print("wrote", out, os.path.getsize(out), "bytes;", "agents", len(agents),
+          "repo", repo_state["exists"], "deploy", deploy_ok, "engine", engine_ok, "errors", errors)
 
 
 if __name__ == "__main__":

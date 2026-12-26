@@ -1,0 +1,86 @@
+{
+  "product": {
+    "name": "KRYPTO SHESHA",
+    "line": "institutional terminal for crypto and gold",
+    "company": "co-powered by Shesha FinTech and AI",
+    "version": "v1 scope locked",
+    "seats": "1-5 seats, one India-based prop desk or serious swing trader. Not retail."
+  },
+  "spine": {
+    "title": "Instrument master + composite pricing",
+    "body": "One canonical symbol per asset, mapped to every venue, with a composite price and per-venue attribution. Every module reads it. Without it two panels disagree about what a symbol is, and the institutional claim dies at the first question a desk asks.",
+    "state": "not started"
+  },
+  "plan_steps": [
+    {"n": 1, "title": "Product scope and build order", "state": "done", "note": "delivered 26 Dec 11:20"},
+    {"n": 2, "title": "Data sources, licences and costs", "state": "done", "note": "delivered 26 Dec 11:23, every price read from a published page"},
+    {"n": 3, "title": "Architecture and tech stack", "state": "waiting", "note": "waits on his word; Shesha Studio (own IDE) is specced inside this step"},
+    {"n": 4, "title": "Screen design", "state": "queued", "note": ""},
+    {"n": 5, "title": "Data pipeline", "state": "queued", "note": ""},
+    {"n": 6, "title": "Terminal modules, one by one", "state": "queued", "note": ""},
+    {"n": 7, "title": "AI analyst", "state": "queued", "note": ""},
+    {"n": 8, "title": "Subscriptions and payments", "state": "queued", "note": ""},
+    {"n": 9, "title": "Security and testing", "state": "queued", "note": ""},
+    {"n": 10, "title": "Launch", "state": "queued", "note": ""}
+  ],
+  "modules": [
+    {"name": "Order flow", "verdict": "v1", "state": "not started", "note": "tape, depth, CVD, big prints, liquidations, cross-venue"},
+    {"name": "Derivatives and options", "verdict": "v1 thin", "state": "not started", "note": "funding, OI, basis, Deribit BTC/ETH skew. No vol surface, no greeks"},
+    {"name": "On-chain and ETF flows", "verdict": "v1 thin", "state": "not started", "note": "chain basics, daily US spot ETF net flow"},
+    {"name": "Gold", "verdict": "v1 thin, derived", "state": "not started", "note": "token proxy spot, COMEX front month, MCX delayed and labelled, weekly CFTC COT"},
+    {"name": "Macro", "verdict": "v1 thin", "state": "not started", "note": "dollar index proxy, US 10y, USDINR, release calendar"},
+    {"name": "News", "verdict": "v1", "state": "not started", "note": "wires and exchange notices, deduplicated, timestamped, source-linked. No sentiment score"},
+    {"name": "AI analyst", "verdict": "v1 thin", "state": "not started", "note": "answers only from loaded panels, cites panel and time, refuses rather than guesses"},
+    {"name": "Portfolio and risk", "verdict": "v1 thin", "state": "not started", "note": "manual or CSV positions, exposure, sizing, liquidation distance, scenario loss. Read-only"},
+    {"name": "Backtesting", "verdict": "later", "state": "cut", "note": "a product, not a panel"},
+    {"name": "Alerts", "verdict": "v1", "state": "not started", "note": "rules on loaded data, in-app plus email and Telegram"},
+    {"name": "API", "verdict": "later", "state": "cut", "note": "internal and documented in v1, not sold"}
+  ],
+  "build_order": [
+    {"n": 1, "title": "Instrument master, venue adapters, stored history, provenance stamp", "state": "not started", "why": "everything reads it; retrofitting means rewriting every panel"},
+    {"n": 2, "title": "Order flow", "state": "not started", "why": "proves the spine under load; the first screen a desk opens"},
+    {"n": 3, "title": "Funding, OI, basis, skew", "state": "not started", "why": "needs step 1's mapping"},
+    {"n": 4, "title": "Alerts", "state": "not started", "why": "forces the rule engine while the data model is small"},
+    {"n": 5, "title": "Macro, gold, on-chain", "state": "not started", "why": "after the core, so licence limits bite once"},
+    {"n": 6, "title": "Portfolio and risk", "state": "not started", "why": "needs prices to value anything"},
+    {"n": 7, "title": "AI analyst", "state": "not started", "why": "only as good as the panels beneath it"},
+    {"n": 8, "title": "Entitlement gate, billing, audit log", "state": "not started", "why": "last, so billing is not built around panels that still change"}
+  ],
+  "decisions": [
+    {"n": 1, "text": "Real-time only where the feed is free and redistributable; delayed and labelled elsewhere", "why": "rights, not latency, decide what a subscriber sees"},
+    {"n": 2, "text": "One instrument master, many venue adapters", "why": "cross-venue comparison is the product"},
+    {"n": 3, "text": "Own stored history from day one; live reads only the current bar", "why": "backtests and audit need history we can prove"},
+    {"n": 4, "text": "Institutional quality in v1 = provenance, deterministic replay, audit log, published data limits", "why": "FIX, co-location and SLAs come later, with buyers"},
+    {"n": 5, "text": "The AI cites source and timestamp or refuses", "why": "one hallucinated number ends the company"},
+    {"n": 6, "text": "No advice anywhere", "why": "keeps us outside the investment-advice definition; counsel to confirm"},
+    {"n": 7, "text": "API internal in v1", "why": "selling one means keys, rate limits, versioning and a redistribution contract"},
+    {"n": 8, "text": "Browser-first, one codebase", "why": "a small team cannot carry three clients for no v1 revenue"},
+    {"n": 9, "text": "CoinGecko Basic at $35 a month", "why": "commercial licence included, so reference data can lawfully be shown to paying users"},
+    {"n": 10, "text": "Kaiko skipped in v1", "why": "$1,000 a month for history and depth we can build ourselves first"},
+    {"n": 11, "text": "CryptoPanic skipped", "why": "$199 a month; RSS covers headlines and the free plan ends 1 April 2026"},
+    {"n": 12, "text": "Gold spot shown as a labelled PAXG/XAUT token proxy", "why": "LBMA spot is licensed and GoldAPI's free tier cannot run a terminal"},
+    {"n": 13, "text": "MCX gold hidden until a signed redistribution agreement", "why": "delayed feeds exist at 1-15 min, vendors only, no public price"},
+    {"n": 14, "text": "ETF flows internal only for now", "why": "Farside is free and complete but has no API and no stated right to resell"},
+    {"n": 15, "text": "AI analyst on gpt-6-luna", "why": "$0.10/$0.50 per million tokens, about Rs 50 per seat a month"},
+    {"n": 16, "text": "No Indian exchange licence in v1", "why": "NSE internal display is Rs 24.4 lakh a year; redistribution Rs 25.5 lakh plus Rs 1,145 a user"}
+  ],
+  "must_verify": [
+    {"text": "MCX, NSE, BSE real-time and redistribution terms and prices", "who": "their data desks", "risk": "high", "note": "every cost figure in the plan is a placeholder until quoted"},
+    {"text": "Whether screens, scores or AI summaries make us an investment adviser under SEBI", "who": "a SEBI-registered lawyer", "risk": "high", "note": "no legal conclusion is recorded anywhere in the plan"},
+    {"text": "Redistribution rights for each free feed: OKX, Deribit, Coinbase, Kraken, Bybit, CoinGecko, DefiLlama, CFTC, FRED", "who": "each venue's terms", "risk": "highest", "note": "a free API is not free to resell, and the whole free-data premise rests on this"},
+    {"text": "A public source for US spot ETF flows that may be shown to paying users", "who": "Farside, then Kaiko", "risk": "medium", "note": "free source is internal-only today"},
+    {"text": "RBI and FEMA on recurring card mandates and foreign subscription revenue; GST and TDS", "who": "a chartered accountant", "risk": "medium", "note": ""},
+    {"text": "Whether Shesha FinTech and AI is incorporated, and who signs data and payment contracts", "who": "him", "risk": "blocking", "note": "only he can answer this"}
+  ],
+  "costs": [
+    {"band": "1-5 seats", "total": "~Rs 4,500 / month", "detail": "data Rs 3,250, infra ~Rs 1,000 (estimated), AI ~Rs 250"},
+    {"band": "50 seats", "total": "~Rs 10,000 / month", "detail": "data Rs 3,250-12,000, infra ~Rs 4,000, AI ~Rs 2,500"},
+    {"band": "500 seats", "total": "~Rs 90,000 / month", "detail": "data Rs 46,000, infra ~Rs 19,000, AI ~Rs 25,000"}
+  ],
+  "cost_note": "Prices read 26 Dec 2026 at 92.95 rupees to the dollar. Payments are outside these totals: about 2 percent domestic, 3 percent plus FX on foreign. Only an Indian exchange licence reaches lakhs a year.",
+  "buy_order": [
+    "MCX redistribution agreement - the only lawful route to MCX gold for subscribers",
+    "NSE 15-minute delayed internal display at Rs 1.4 lakh a year, if our own desk trades NSE",
+    "Kaiko, only when we need history and depth we cannot build ourselves"
+  ]
+}

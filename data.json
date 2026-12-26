@@ -2,7 +2,7 @@
  "blueprint": {
   "scanned": 2,
   "watched": 11,
-  "scanned_at": "16:14 IST",
+  "scanned_at": "19:14 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
    {
@@ -89,13 +89,11 @@
    }
   ],
   "spine_files": 0,
-  "since": "01:14 PM IST",
-  "diff": [
-   "+ repo shesha-blueprint"
-  ]
+  "since": "16:14 IST",
+  "diff": []
  },
- "generated_at": "2026-12-26T10:44:52Z",
- "generated_at_ist": "26 Dec 2026, 04:14 PM IST",
+ "generated_at": "2026-12-26T13:44:15Z",
+ "generated_at_ist": "26 Dec 2026, 07:14 PM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -117,21 +115,21 @@
   "tests": "none \u2014 nothing shipped",
   "build": "v1 in design: scope and data done, architecture next",
   "breakage": [],
-  "checked_at": "16:14 IST"
+  "checked_at": "19:14 IST"
  },
  "agents": [
   {
    "name": "Krypto Shesha CTO step 1",
    "doing": "Write Step 1 of the Krypto Shesha product plan: product scope and build order. He is treating this as a real company and wants me to act as CTO and lead quant architect.",
    "last_active": "2026-12-26T08:29:10Z",
-   "age_minutes": 136,
+   "age_minutes": 315,
    "state": "idle"
   },
   {
    "name": "Krypto Shesha terminal from scratch",
    "doing": "Build the new Krypto Shesha terminal, from zero, in a new repo of its own.",
    "last_active": "2026-12-26T08:28:57Z",
-   "age_minutes": 136,
+   "age_minutes": 315,
    "state": "idle"
   }
  ],

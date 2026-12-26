@@ -4,15 +4,15 @@
   "since": "2026-12-26T19:14:00+05:30",
   "note": "He said \"leave this all\" and moved his whole focus to the algo, so the terminal agents were told to hold. Nothing is expected to move here until he moves focus back.",
   "set_by": "main, 26 Dec 7:14 PM IST",
-  "last_push_age_minutes": 336,
-  "newest_agent_age_minutes": 316,
-  "quiet_hours": 5.3,
+  "last_push_age_minutes": 515,
+  "newest_agent_age_minutes": 495,
+  "quiet_hours": 8.2,
   "stalled": false
  },
  "blueprint": {
   "scanned": 2,
   "watched": 11,
-  "scanned_at": "19:15 IST",
+  "scanned_at": "22:14 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
    {
@@ -99,11 +99,11 @@
    }
   ],
   "spine_files": 0,
-  "since": "19:14 IST",
+  "since": "19:15 IST",
   "diff": []
  },
- "generated_at": "2026-12-26T13:45:14Z",
- "generated_at_ist": "26 Dec 2026, 07:15 PM IST",
+ "generated_at": "2026-12-26T16:44:26Z",
+ "generated_at_ist": "26 Dec 2026, 10:14 PM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -125,21 +125,21 @@
   "tests": "none \u2014 nothing shipped",
   "build": "v1 in design: scope and data done, architecture next",
   "breakage": [],
-  "checked_at": "19:15 IST"
+  "checked_at": "22:14 IST"
  },
  "agents": [
   {
    "name": "Krypto Shesha CTO step 1",
    "doing": "Write Step 1 of the Krypto Shesha product plan: product scope and build order. He is treating this as a real company and wants me to act as CTO and lead quant architect.",
    "last_active": "2026-12-26T08:29:10Z",
-   "age_minutes": 316,
+   "age_minutes": 495,
    "state": "idle"
   },
   {
    "name": "Krypto Shesha terminal from scratch",
    "doing": "Build the new Krypto Shesha terminal, from zero, in a new repo of its own.",
    "last_active": "2026-12-26T08:28:57Z",
-   "age_minutes": 316,
+   "age_minutes": 495,
    "state": "idle"
   }
  ],

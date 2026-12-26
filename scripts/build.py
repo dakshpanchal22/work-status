@@ -175,7 +175,7 @@ def main():
         for u in b.get("urls", []):
             if u["url"] not in url_cache:
                 url_cache[u["url"]] = http_ok(u["url"])
-            links.append({"label": u["label"], "url": u["url"], "ok": url_cache[u["url"]]})
+            links.append({"label": u["label"], "url": u["url"], "ok": url_cache[u["url"]], "note": u.get("note")})
         last_change = max([s for s in stamps if s], default=None)
         newest = None
         for t in sorted(items, key=lambda x: x["since"] or dt.datetime.min.replace(tzinfo=IST), reverse=True):

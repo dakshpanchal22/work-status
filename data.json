@@ -1,97 +1,97 @@
 {
- "generated_at": "2026-12-26T05:53:24Z",
- "generated_at_ist": "26 Dec 2026, 11:23 AM IST",
+ "generated_at": "2026-12-26T06:06:11Z",
+ "generated_at_ist": "26 Dec 2026, 11:36 AM IST",
  "stale_after_minutes": 300,
  "waiting_on_you": [
   {
    "text": "RWS test \u2014 15 minutes on the laptop, link in last night's message. No VPN, one sitting.",
    "why": "up to $6/hour, about 30k a month at 15 hours a week. Expires.",
    "since": "2026-12-26T05:08:00Z",
-   "age_minutes": 45,
+   "age_minutes": 58,
    "source": "today"
   },
   {
    "text": "Internshala: open any job, press Apply, get past the resume page.",
    "why": "two minutes, unblocks six applications including EvoNexis at 17\u201329k a month.",
    "since": "2026-12-26T05:08:00Z",
-   "age_minutes": 45,
+   "age_minutes": 58,
    "source": "today"
   },
   {
    "text": "20 WhatsApp messages, tonight 6:30\u20137:30.",
    "why": "the one thing on the list that pays in cash instead of a reply.",
    "since": "2026-12-26T05:08:00Z",
-   "age_minutes": 45,
+   "age_minutes": 58,
    "source": "today"
   },
   {
    "text": "Oblytech form \u2014 ten minutes, needs your resume uploaded.",
    "why": "the only real shortlist you have right now. 10k a month, six months.",
    "since": "2026-12-26T04:56:00Z",
-   "age_minutes": 57,
+   "age_minutes": 70,
    "source": "today"
   },
   {
    "text": "Apna voice projects \u2014 say yes or no on them using your voice.",
    "why": "500 rupees an hour, the best rate in front of you. Consent is your call.",
    "since": "2026-12-26T04:56:00Z",
-   "age_minutes": 57,
+   "age_minutes": 70,
    "source": "today"
   },
   {
    "text": "Rs 15-20k/month income: leads, outreach, tutoring",
    "why": "tracked as yours, in Rs 15\u201320k a month \u2014 plan and outreach",
    "since": "2026-12-25T14:01:38Z",
-   "age_minutes": 952,
+   "age_minutes": 965,
    "source": "tracker"
   },
   {
    "text": "WhatsApp messages fully automatic, if the clinic takes a second number",
    "why": "tracked as yours, in GHC clinic site (first paying client)",
    "since": "2026-12-19T08:34:44Z",
-   "age_minutes": 9919,
+   "age_minutes": 9931,
    "source": "tracker"
   },
   {
    "text": "ghchomeo.com domain bought and pointed at the site",
    "why": "tracked as yours, in GHC clinic site (first paying client)",
    "since": "2026-12-19T05:47:58Z",
-   "age_minutes": 10085,
+   "age_minutes": 10098,
    "source": "tracker"
   },
   {
    "text": "Sapphire AI internship: offer details and what he must do",
    "why": "tracked as yours, in Jobs and internships",
    "since": "2026-12-16T02:13:37Z",
-   "age_minutes": 14620,
+   "age_minutes": 14633,
    "source": "tracker"
   },
   {
    "text": "YouTube knowledge/animation channel set up with first short",
    "why": "tracked as yours, in Other threads",
    "since": "2026-12-15T08:33:39Z",
-   "age_minutes": 15680,
+   "age_minutes": 15693,
    "source": "tracker"
   },
   {
    "text": "GHC email + domain set up",
    "why": "tracked as yours, in GHC clinic site (first paying client)",
    "since": "2026-12-11T03:43:36Z",
-   "age_minutes": 21730,
+   "age_minutes": 21743,
    "source": "tracker"
   },
   {
    "text": "Gujarati aarti mp3s (Ambe Maa, Umiya Maa, Goga Maharaj)",
    "why": "tracked as yours, in Other threads",
    "since": "2026-12-08T15:06:48Z",
-   "age_minutes": 25367,
+   "age_minutes": 25379,
    "source": "tracker"
   },
   {
    "text": "Shesha Groups shared workspace live",
    "why": "tracked as yours, in Other threads",
    "since": "2026-12-08T07:14:33Z",
-   "age_minutes": 25839,
+   "age_minutes": 25852,
    "source": "tracker"
   }
  ],
@@ -101,7 +101,7 @@
    "agent_id": "agent-01MARE9CCMEFY0MXRHB0BZYXHE",
    "doing": "Write Step 1 of the Krypto Shesha product plan: product scope and build order. He is treating this as a real company and wants me to act as CTO and lead quant architect.",
    "last_active": "2026-12-26T05:52:46Z",
-   "age_minutes": 1,
+   "age_minutes": 13,
    "state": "working",
    "todos": [
     "Krypto Shesha: institutional terminal built step by step as CTO"
@@ -112,7 +112,7 @@
    "agent_id": "agent-01MAR9NVZCSFWA2NAW9PWYZP4Q",
    "doing": "Build a new crypto futures trading algorithm for him, starting from research rather than from a rule someone liked. This is a full rebuild, and he has said \"take your time\".",
    "last_active": "2026-12-26T05:13:28Z",
-   "age_minutes": 40,
+   "age_minutes": 53,
    "state": "working",
    "todos": [
     "New futures algo built from research, backtested at Rs 10,000"
@@ -123,8 +123,8 @@
    "agent_id": "agent-01MA0S1CCTP359RDAANDVSZJRD",
    "doing": "Take over the internship mail watch from a previous watcher that expires at 7:43am today. Two threads, one job: tell me what arrives, never act on it.",
    "last_active": "2026-12-26T04:34:27Z",
-   "age_minutes": 79,
-   "state": "working",
+   "age_minutes": 92,
+   "state": "idle",
    "todos": [
     "Sapphire AI internship: offer details and what he must do"
    ]
@@ -134,8 +134,8 @@
    "agent_id": "agent-01MAPDT91R8J9X6JVJYMB7XHG0",
    "doing": "You own the daily cycle of the Delta demo trading system. It fires at 13:35 IST every day, after the 08:00 UTC four-hour bar closes.",
    "last_active": "2026-12-26T04:28:28Z",
-   "age_minutes": 85,
-   "state": "working",
+   "age_minutes": 98,
+   "state": "idle",
    "todos": []
   },
   {
@@ -143,8 +143,8 @@
    "agent_id": "agent-01MAR980MHB7KH69FXVD8S2M20",
    "doing": "Build the mathematics roadmap he asked for in the latest Telegram message and deliver it as a PDF in this chat.",
    "last_active": "2026-12-26T04:27:22Z",
-   "age_minutes": 86,
-   "state": "working",
+   "age_minutes": 99,
+   "state": "idle",
    "todos": [
     "Quant mathematics roadmap from zero, as a PDF"
    ]
@@ -154,7 +154,7 @@
    "agent_id": "agent-01M9WND1406PB4CMC3BGK6ADGH",
    "doing": "Build one short every day, starting today, for Daksh's channel work.",
    "last_active": "2026-12-26T04:21:07Z",
-   "age_minutes": 92,
+   "age_minutes": 105,
    "state": "idle",
    "todos": [
     "YouTube knowledge/animation channel set up with first short",
@@ -166,7 +166,7 @@
    "agent_id": "agent-01MA93E3H5AHEBDF0RTQ54D9BE",
    "doing": "Continue the remote work search for him. The agent that ran it today expires at 1:57pm and its full record is in the linked todo's updates; read those before you start so you do not repeat anything.",
    "last_active": "2026-12-26T03:21:46Z",
-   "age_minutes": 152,
+   "age_minutes": 164,
    "state": "idle",
    "todos": [
     "Part-time remote earning applications, resumed"
@@ -177,7 +177,7 @@
    "agent_id": "agent-01MAK6JRGQ9Z1D2KPZR3489MAV",
    "doing": "Handle the user's latest Telegram message: he wants to go past a DSA model and build a GPT for India, and he has said it can take months and all the time it needs.",
    "last_active": "2026-12-26T02:17:17Z",
-   "age_minutes": 216,
+   "age_minutes": 229,
    "state": "idle",
    "todos": [
     "GPT of India: Indian-language model trained from scratch"
@@ -255,7 +255,7 @@
    "headline": {
     "text": "11:20 \u2014 Step 1 delivered on Telegram (three messages: scope and modules, build order and decisions, then a pasteable summary). Spine decided as the instrument master with composite pricing, not order flow. Execution gated on a signed exchange API agreement, a reconciliation and audit path, and clarity on which entity is regulated. Backtesting cut to \"later, a product not a panel\". Institutional quality defined as four checkable properties: provenance, deterministic replay, audit log, published data-limits page. v1 is crypto-first with gold derived until an Indian exchange licence is bought. No legal conclusions; must-verify list names exchange data desks, a SEBI-registered lawyer, RBI/FEMA and GST. One open question only he can answer: whether Shesha FinTech and AI is actually incorporated, and who signs data and payment contracts. Waiting on him to type next for step 2.",
     "at": "2026-12-26T05:50:26Z",
-    "age_minutes": 3,
+    "age_minutes": 16,
     "todo": "Krypto Shesha: institutional terminal built step by step as CTO"
    },
    "done": [],
@@ -264,18 +264,18 @@
      "title": "Krypto Shesha: institutional terminal built step by step as CTO",
      "owner": "agent",
      "since": "2026-12-26T05:48:22Z",
-     "age_minutes": 5
+     "age_minutes": 18
     }
    ],
    "agents": [
     {
      "name": "Krypto Shesha CTO step 1",
      "last_active": "2026-12-26T05:52:46Z",
-     "age_minutes": 1
+     "age_minutes": 13
     }
    ],
    "last_change": "2026-12-26T05:52:46Z",
-   "last_change_age_minutes": 1,
+   "last_change_age_minutes": 13,
    "repos": [
     {
      "name": "krypto-shesha",
@@ -287,12 +287,14 @@
     {
      "label": "terminal",
      "url": "https://dakshpanchal22.github.io/krypto-shesha/terminal/",
-     "ok": false
+     "ok": false,
+     "note": "repo deleted; restore window open until late March 2027"
     },
     {
      "label": "engine",
      "url": "https://krypto-shesha-engine.dakshp5455.workers.dev/",
-     "ok": true
+     "ok": true,
+     "note": null
     }
    ],
    "items": 1,
@@ -306,14 +308,14 @@
    "headline": {
     "text": "09:49 \u2014 book went flat on its own: SOL, XRP and ETH all hit their ratcheted trailing stops within 23 minutes on a market drop, net -22.40 USD (-2.31%), equity 946.10, nothing open. Weekend gate implemented at his instruction (\"shut down sat sun as low volume\"): no new entries Sat/Sun, positions never force-closed, cron stays 13:35 daily. Backtest on the real rule (SMA-20 on 4h, six symbols, 2,901 trades): weekend entries +0.009R t 0.18 vs weekday +0.090R t 3.37; weekend = 23% of trades, 3% of profit; 41% of weekend flips reverted by Monday vs 29% weekday. Gate kept as a cheap defence of his judgment, not a measured end-to-end gain (ungated +208R vs gated +112R is path noise). Told him plainly that I had described the rule wrongly last night (said 30-day momentum; it is SMA-20 4h). Open question I own: whether to cap the book at two correlated positions.",
     "at": "2026-12-26T04:19:22Z",
-    "age_minutes": 94,
+    "age_minutes": 107,
     "todo": "Alt-coin futures algo: backtested on real data"
    },
    "done": [
     {
      "title": "XRP futures SMC/ICT strategy backtested on real data",
      "at": "2026-12-18T05:58:10Z",
-     "age_minutes": 11515
+     "age_minutes": 11528
     }
    ],
    "open": [
@@ -321,24 +323,24 @@
      "title": "New futures algo built from research, backtested at Rs 10,000",
      "owner": "agent",
      "since": "2026-12-26T04:27:48Z",
-     "age_minutes": 86
+     "age_minutes": 98
     },
     {
      "title": "Alt-coin futures algo: backtested on real data",
      "owner": "agent",
      "since": "2026-12-25T08:48:13Z",
-     "age_minutes": 1265
+     "age_minutes": 1278
     }
    ],
    "agents": [
     {
      "name": "Research-built futures algo",
      "last_active": "2026-12-26T05:13:28Z",
-     "age_minutes": 40
+     "age_minutes": 53
     }
    ],
    "last_change": "2026-12-26T05:13:28Z",
-   "last_change_age_minutes": 40,
+   "last_change_age_minutes": 53,
    "repos": [
     {
      "name": "trend-algo",
@@ -358,24 +360,24 @@
    "headline": {
     "text": "24 Dec 15:00 \u2014 He is nowhere near the clinic today; the whole day has been the dsa-lm site and the pivot to a GPT for India. Nothing raised. Still open: the 90,000 patients figure and the Google listing's mangled name. Next look 26 Dec.",
     "at": "2026-12-24T10:39:40Z",
-    "age_minutes": 2594,
+    "age_minutes": 2607,
     "todo": "GHC change list applied and live"
    },
    "done": [
     {
      "title": "Three deleted journal articles republished on ghchomeo",
      "at": "2026-12-19T10:47:39Z",
-     "age_minutes": 9786
+     "age_minutes": 9799
     },
     {
      "title": "Full backup of the ghchomeo site, tested by restoring it",
      "at": "2026-12-19T10:35:18Z",
-     "age_minutes": 9798
+     "age_minutes": 9811
     },
     {
      "title": "Admin section for adding clinic cases with images and text",
      "at": "2026-12-19T09:14:03Z",
-     "age_minutes": 9879
+     "age_minutes": 9892
     }
    ],
    "open": [
@@ -383,36 +385,36 @@
      "title": "Homeopathy client website rebuild (best website)",
      "owner": "world",
      "since": "2026-12-08T08:51:17Z",
-     "age_minutes": 25742
+     "age_minutes": 25755
     },
     {
      "title": "GHC change list applied and live",
      "owner": "agent",
      "since": "2026-12-21T13:58:31Z",
-     "age_minutes": 6715
+     "age_minutes": 6728
     },
     {
      "title": "ghchomeo.com domain bought and pointed at the site",
      "owner": "user",
      "since": "2026-12-19T05:47:58Z",
-     "age_minutes": 10085
+     "age_minutes": 10098
     },
     {
      "title": "GHC email + domain set up",
      "owner": "user",
      "since": "2026-12-11T03:43:36Z",
-     "age_minutes": 21730
+     "age_minutes": 21743
     },
     {
      "title": "WhatsApp messages fully automatic, if the clinic takes a second number",
      "owner": "user",
      "since": "2026-12-19T08:34:44Z",
-     "age_minutes": 9919
+     "age_minutes": 9931
     }
    ],
    "agents": [],
    "last_change": "2026-12-24T10:39:40Z",
-   "last_change_age_minutes": 2594,
+   "last_change_age_minutes": 2607,
    "repos": [
     {
      "name": "best-natural-morphosis",
@@ -426,12 +428,14 @@
     {
      "label": "site",
      "url": "https://ghchomeo.vercel.app/",
-     "ok": true
+     "ok": true,
+     "note": null
     },
     {
      "label": "site (alt)",
      "url": "https://best-natural-morphosis.vercel.app/",
-     "ok": true
+     "ok": true,
+     "note": null
     }
    ],
    "items": 8,
@@ -445,7 +449,7 @@
    "headline": {
     "text": "Delivered the full plan to app chat at 19:41 on 25 Dec (chatevent-01MAPRN1ZG): 18-page Money Plan PDF, one-page Website Offer PDF, outreach-messages.txt with Gujarati and English scripts, and lead-list.csv with 38 Mehsana/Patan businesses that have no website, each with a phone number and source. Prices I set: 4,500 for five pages, 7,500 with a booking form, floor 3,500, 50% advance. His move now: send 20 messages a day from his own WhatsApp, 6:30 to 7:30 PM. Next look 26 Dec evening.",
     "at": "2026-12-25T14:11:11Z",
-    "age_minutes": 942,
+    "age_minutes": 955,
     "todo": "Rs 15-20k/month income: leads, outreach, tutoring"
    },
    "done": [],
@@ -454,12 +458,12 @@
      "title": "Rs 15-20k/month income: leads, outreach, tutoring",
      "owner": "user",
      "since": "2026-12-25T14:01:38Z",
-     "age_minutes": 952
+     "age_minutes": 965
     }
    ],
    "agents": [],
    "last_change": "2026-12-25T14:11:11Z",
-   "last_change_age_minutes": 942,
+   "last_change_age_minutes": 955,
    "repos": [],
    "links": [],
    "items": 1,
@@ -473,19 +477,19 @@
    "headline": {
     "text": "25 Dec 10:30, read live in the portal: Lyra ($10/h) and Maps ($4/h) both still \"in review\", screening step, 0 of 7 and 0 of 5 actions. Three assessments Ready with no deadlines (Hindi proofreading, English usage, Hindi culture) and opening one may consume the attempt, so told him not to click. Learnings tab empty. Nothing waiting on him.",
     "at": "2026-12-25T04:59:47Z",
-    "age_minutes": 1494,
+    "age_minutes": 1506,
     "todo": "Part-time remote earning applications, resumed"
    },
    "done": [
     {
      "title": "New AI-focused resume PDF",
      "at": "2026-12-23T03:21:03Z",
-     "age_minutes": 4472
+     "age_minutes": 4485
     },
     {
      "title": "Naismith data analytics internship applied",
      "at": "2026-12-20T12:33:12Z",
-     "age_minutes": 8240
+     "age_minutes": 8253
     }
    ],
    "open": [
@@ -493,30 +497,30 @@
      "title": "Real AI internships: shortlist, approve, apply",
      "owner": "agent",
      "since": "2026-12-23T03:29:01Z",
-     "age_minutes": 4464
+     "age_minutes": 4477
     },
     {
      "title": "Sapphire AI internship: offer details and what he must do",
      "owner": "user",
      "since": "2026-12-16T02:13:37Z",
-     "age_minutes": 14620
+     "age_minutes": 14633
     },
     {
      "title": "Part-time remote earning applications, resumed",
      "owner": "agent",
      "since": "2026-12-19T09:21:18Z",
-     "age_minutes": 9872
+     "age_minutes": 9885
     }
    ],
    "agents": [
     {
      "name": "Internship mail watch (Sapphire + Finflock)",
      "last_active": "2026-12-26T04:34:27Z",
-     "age_minutes": 79
+     "age_minutes": 92
     }
    ],
    "last_change": "2026-12-26T04:34:27Z",
-   "last_change_age_minutes": 79,
+   "last_change_age_minutes": 92,
    "repos": [],
    "links": [],
    "items": 5,
@@ -530,24 +534,24 @@
    "headline": {
     "text": "Delivered on Telegram at 19:05: Core-and-Base-The-First-Twelve-Weeks.pdf, 21 pages. Twelve weeks, one build per week (B01-B12 to a public core-base repo), three strands woven per week, four numeric checks per build, Ubuntu setup + first exercise for tonight, weeks 13-24 sketched, day-85 self-test. 152 hours, 12-14/week. Bans libraries until the concept is hand-built (no sklearn weeks 1-7, no HuggingFace, no Colab before week 15). Agent corrected three wrong numbers in the exercises (dot product -3 not 19, R\u00b2 0.90 not 0.95, loss floor 0.26).",
     "at": "2026-12-25T13:35:03Z",
-    "age_minutes": 978,
+    "age_minutes": 991,
     "todo": "Core and base AI curriculum (12 weeks)"
    },
    "done": [
     {
      "title": "Core and base AI curriculum (12 weeks)",
      "at": "2026-12-25T13:35:03Z",
-     "age_minutes": 978
+     "age_minutes": 991
     },
     {
      "title": "UPSC notes PDF: convert prose to structured points",
      "at": "2026-12-20T07:29:42Z",
-     "age_minutes": 8544
+     "age_minutes": 8556
     },
     {
      "title": "UPSC notes final PDF: Chapter 2 introduction",
      "at": "2026-12-20T07:20:13Z",
-     "age_minutes": 8553
+     "age_minutes": 8566
     }
    ],
    "open": [
@@ -555,24 +559,24 @@
      "title": "Quant mathematics roadmap from zero, as a PDF",
      "owner": "agent",
      "since": "2026-12-26T04:20:09Z",
-     "age_minutes": 93
+     "age_minutes": 106
     },
     {
      "title": "UPSC CSE: mentor him to the interview list",
      "owner": "agent",
      "since": "2026-12-21T16:24:09Z",
-     "age_minutes": 6569
+     "age_minutes": 6582
     }
    ],
    "agents": [
     {
      "name": "Quant maths roadmap PDF",
      "last_active": "2026-12-26T04:27:22Z",
-     "age_minutes": 86
+     "age_minutes": 99
     }
    ],
    "last_change": "2026-12-26T04:27:22Z",
-   "last_change_age_minutes": 86,
+   "last_change_age_minutes": 99,
    "repos": [],
    "links": [],
    "items": 5,
@@ -586,7 +590,7 @@
    "headline": {
     "text": "07:47 \u2014 version 4 running: resumed from ckpt_005500, loss 7.59 -&gt; 4.89 over 400 steps with no jumps, 7,890-8,020 tok/s, roughly step 10,600 and +0.34B tokens by the end of the session. Agent corrected its earlier claim: the old 1.86 was measured only on Gujarati shards, so the honest pre-fix number is ~7.6, which shows how much the shard-order bug had hidden. Per-source held-out eval built and committed (Kaggle notebook0e7f71d82c), with Wikipedia hi/gu excluded because the build consumed 100% of both. Still not reporting any of this to him: the honest headline is \"training properly now, not useful yet\", and he is on the money problem.",
     "at": "2026-12-26T02:26:51Z",
-    "age_minutes": 207,
+    "age_minutes": 219,
     "todo": "GPT of India: Indian-language model trained from scratch"
    },
    "done": [],
@@ -595,12 +599,12 @@
      "title": "GPT of India: Indian-language model trained from scratch",
      "owner": "agent",
      "since": "2026-12-24T04:57:31Z",
-     "age_minutes": 2936
+     "age_minutes": 2949
     }
    ],
    "agents": [],
    "last_change": "2026-12-26T02:26:51Z",
-   "last_change_age_minutes": 207,
+   "last_change_age_minutes": 219,
    "repos": [],
    "links": [],
    "items": 1,
@@ -614,7 +618,7 @@
    "headline": {
     "text": "24 Dec wake fired, not sent. He is mid-flow on the dsa-lm site and has just pivoted the whole model effort to a GPT for India, so a research-direction question would land as an interruption and earn a \"later\". Moved to 28 Dec. Deadline 1 Feb 2027 still leaves time, but the 30-40 hours of his own time for the audit arm needs to be known before mid-January, so this cannot slip past the new year.",
     "at": "2026-12-24T06:25:39Z",
-    "age_minutes": 2848,
+    "age_minutes": 2861,
     "todo": "Publishable modern AI paper"
    },
    "done": [],
@@ -623,60 +627,60 @@
      "title": "YouTube knowledge/animation channel set up with first short",
      "owner": "user",
      "since": "2026-12-15T08:33:39Z",
-     "age_minutes": 15680
+     "age_minutes": 15693
     },
     {
      "title": "Napoleon 3D animated short at million-view standard",
      "owner": "agent",
      "since": "2026-12-15T10:54:02Z",
-     "age_minutes": 15539
+     "age_minutes": 15552
     },
     {
      "title": "Cafe ordering system: concept doc, then build",
      "owner": "agent",
      "since": "2026-12-11T07:05:16Z",
-     "age_minutes": 21528
+     "age_minutes": 21541
     },
     {
      "title": "Luxury marriage invitation designed from his original",
      "owner": "agent",
      "since": "2026-12-17T05:15:05Z",
-     "age_minutes": 12998
+     "age_minutes": 13011
     },
     {
      "title": "EY Techathon 7.0 idea submission by 17 Jan 2027",
      "owner": "agent",
      "since": "2026-12-16T03:08:56Z",
-     "age_minutes": 14564
+     "age_minutes": 14577
     },
     {
      "title": "Publishable modern AI paper",
      "owner": "agent",
      "since": "2026-12-16T13:47:43Z",
-     "age_minutes": 13926
+     "age_minutes": 13938
     },
     {
      "title": "Shesha Groups shared workspace live",
      "owner": "user",
      "since": "2026-12-08T07:14:33Z",
-     "age_minutes": 25839
+     "age_minutes": 25852
     },
     {
      "title": "Gujarati aarti mp3s (Ambe Maa, Umiya Maa, Goga Maharaj)",
      "owner": "user",
      "since": "2026-12-08T15:06:48Z",
-     "age_minutes": 25367
+     "age_minutes": 25379
     }
    ],
    "agents": [
     {
      "name": "Daily facts short",
      "last_active": "2026-12-26T04:21:07Z",
-     "age_minutes": 92
+     "age_minutes": 105
     }
    ],
    "last_change": "2026-12-26T04:21:07Z",
-   "last_change_age_minutes": 92,
+   "last_change_age_minutes": 105,
    "repos": [
     {
      "name": "vnyou-pos",
@@ -688,12 +692,14 @@
     {
      "label": "cafe POS",
      "url": "https://vnyou-pos.dakshp5455.workers.dev/",
-     "ok": true
+     "ok": true,
+     "note": null
     },
     {
      "label": "YouTube short",
      "url": "https://youtube.com/shorts/HEhWDVFUPc0",
-     "ok": true
+     "ok": true,
+     "note": null
     }
    ],
    "items": 8,
@@ -703,7 +709,7 @@
  "errors": [],
  "counts": {
   "waiting": 13,
-  "agents_working": 5,
+  "agents_working": 2,
   "blocks": 7,
   "open_todos": 23,
   "urls_ok": 5,

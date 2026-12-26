@@ -263,7 +263,7 @@ function render(){
     });
     (b.links||[]).forEach(l=>{
       if(l.ok){ const a = h("a", null, l.label); a.href = l.url; a.target="_blank"; a.rel="noopener"; ft.appendChild(a); }
-      else ft.appendChild(h("span","dead", l.label + " (down)"));
+      else ft.appendChild(h("span","dead", l.note ? l.label + " - " + l.note : l.label + " (down)"));
     });
     card.appendChild(ft);
     grid.appendChild(card);

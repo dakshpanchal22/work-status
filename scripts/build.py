@@ -261,7 +261,27 @@ def main():
     json.dump({"scanned_at": blueprint["scanned_at"], "repos": scan, "modules": blueprint["modules"]},
               open(snap_path, "w"), indent=1)
 
+    # track status: parked is a fact only main can set, never inferred from git
+    try:
+        track = json.load(open(os.path.join(ROOT, "track.json")))
+    except Exception:
+        track = {"state": "unknown", "note": "no track.json"}
+    parked = (track.get("state") == "parked")
+    newest_agent = max([a["age_minutes"] for a in agents if a.get("age_minutes") is not None], default=None)
+    last_push_age = None
+    lp = parse_iso(repo_state.get("pushed_at") or "")
+    if lp:
+        last_push_age = round((NOW - lp).total_seconds() / 60.0)
+    quiet_hours = None
+    if newest_agent is not None:
+        quiet_hours = round(newest_agent / 60.0, 1)
+    track["last_push_age_minutes"] = last_push_age
+    track["newest_agent_age_minutes"] = newest_agent
+    track["quiet_hours"] = quiet_hours
+    track["stalled"] = bool((not parked) and newest_agent is not None and newest_agent > 180)
+
     data = {
+        "track": track,
         "blueprint": blueprint,
         "generated_at": iso(NOW),
         "generated_at_ist": NOW.astimezone(IST).strftime("%d %b %Y, %I:%M %p IST"),

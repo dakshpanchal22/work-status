@@ -30,6 +30,7 @@ header{position:sticky;top:0;z-index:30;background:#06070900;background:rgba(6,7
 .tag.warn{border-color:#4a2222;color:#f08a8a;background:#160c0c}
 .tag.ok{border-color:#1d4636;color:#7fd6ad}
 .tag.acc{border-color:#4a3a12;color:var(--acc)}
+.tag.parked{border-color:#332b52;color:var(--wait);background:#12101e}
 .clock{font-family:var(--mono);font-size:11px;color:var(--ink2);white-space:nowrap;border-left:1px solid var(--rule);padding-left:12px}
 .fresh{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--mut);white-space:nowrap}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--done)}
@@ -217,6 +218,9 @@ function render(){
   hs.append(el('span','tag','BUILD '+boDone+'/'+p.build_order.length));
   const eng=l.engineering||{};
   if(eng.repo&&eng.repo.exists===false) hs.append(el('span','tag warn','TERMINAL REPO MISSING'));
+  const tr=l.track||{};
+  if(tr.state==='parked') hs.append(el('span','tag parked','PARKED'));
+  else if(tr.stalled) hs.append(el('span','tag warn','QUIET '+(tr.quiet_hours||'?')+'H'));
   if(eng.deploy&&eng.deploy.ok) hs.append(el('span','tag ok','LIVE'));
 
   document.getElementById('spine').textContent='';
@@ -313,7 +317,9 @@ function render(){
 
   // engineering
   const eg=document.getElementById('eng'); eg.textContent='';
+  const trk=l.track||{};
   const rows=[
+    ['track',trk.state==='parked'?('parked since '+(trk.set_by||'').replace('main, ','')):(trk.stalled?('quiet '+(trk.quiet_hours||'?')+'h, not marked parked'):'active'),trk.state==='parked'?'':(trk.stalled?'bad':'good')],
     ['repo',eng.repo?(eng.repo.exists?eng.repo.url:'krypto-shesha — does not exist'):'-',eng.repo&&eng.repo.exists?'good':'bad'],
     ['repo note',eng.repo?eng.repo.note:'-',eng.repo&&eng.repo.exists?'':'bad'],
     ['last push',eng.repo&&eng.repo.pushed_at?eng.repo.pushed_at:'-',''],
@@ -341,7 +347,13 @@ function render(){
     w.append(el('span','do',a.doing||''));
     ag.append(w);
   });
-  document.getElementById('agcount').textContent=agents.filter(a=>a.state==='working').length+' working';
+  const trk2=l.track||{};
+  document.getElementById('agcount').textContent=(trk2.state==='parked')?'parked, holding':(agents.filter(a=>a.state==='working').length+' working');
+  if(trk2.state==='parked'&&trk2.note){
+    const n=el('div','a'); n.style.gridTemplateColumns='1fr';
+    const d=el('span','do',trk2.note); d.style.webkitLineClamp='3';
+    n.append(d); ag.prepend(n);
+  }
 
   // must verify
   const mv=document.getElementById('mv'); mv.textContent='';

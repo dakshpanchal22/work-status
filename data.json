@@ -1,6 +1,86 @@
 {
- "generated_at": "2026-12-26T06:26:49Z",
- "generated_at_ist": "26 Dec 2026, 11:56 AM IST",
+ "blueprint": {
+  "scanned": 0,
+  "watched": 8,
+  "scanned_at": "12:03 IST",
+  "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
+  "repos": [],
+  "modules": [
+   {
+    "name": "Order flow",
+    "verdict": "v1",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Derivatives and options",
+    "verdict": "v1 thin",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "On-chain and ETF flows",
+    "verdict": "v1 thin",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Gold",
+    "verdict": "v1 thin, derived",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Macro",
+    "verdict": "v1 thin",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "News",
+    "verdict": "v1",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "AI analyst",
+    "verdict": "v1 thin",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Portfolio and risk",
+    "verdict": "v1 thin",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Backtesting",
+    "verdict": "later",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "Alerts",
+    "verdict": "v1",
+    "files": 0,
+    "sample": []
+   },
+   {
+    "name": "API",
+    "verdict": "later",
+    "files": 0,
+    "sample": []
+   }
+  ],
+  "spine_files": 0,
+  "since": null,
+  "diff": [
+   "first scan: baseline recorded"
+  ]
+ },
+ "generated_at": "2026-12-26T06:33:35Z",
+ "generated_at_ist": "26 Dec 2026, 12:03 PM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -23,14 +103,14 @@
   "breakage": [
    "terminal source is gone: repo deleted, no local copy"
   ],
-  "checked_at": "11:56 IST"
+  "checked_at": "12:03 IST"
  },
  "agents": [
   {
    "name": "Krypto Shesha CTO step 1",
    "doing": "Write Step 1 of the Krypto Shesha product plan: product scope and build order. He is treating this as a real company and wants me to act as CTO and lead quant architect.",
    "last_active": "2026-12-26T05:52:46Z",
-   "age_minutes": 34,
+   "age_minutes": 41,
    "state": "working"
   }
  ],

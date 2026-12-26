@@ -1,0 +1,72 @@
+{
+ "scanned_at": "12:03 IST",
+ "repos": [],
+ "modules": [
+  {
+   "name": "Order flow",
+   "verdict": "v1",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Derivatives and options",
+   "verdict": "v1 thin",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "On-chain and ETF flows",
+   "verdict": "v1 thin",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Gold",
+   "verdict": "v1 thin, derived",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Macro",
+   "verdict": "v1 thin",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "News",
+   "verdict": "v1",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "AI analyst",
+   "verdict": "v1 thin",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Portfolio and risk",
+   "verdict": "v1 thin",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Backtesting",
+   "verdict": "later",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "Alerts",
+   "verdict": "v1",
+   "files": 0,
+   "sample": []
+  },
+  {
+   "name": "API",
+   "verdict": "later",
+   "files": 0,
+   "sample": []
+  }
+ ]
+}

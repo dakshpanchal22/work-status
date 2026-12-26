@@ -84,6 +84,19 @@ def gh(path):
         return {"_error": str(e)}, 0
 
 
+def gh_anon(path):
+    req = urllib.request.Request("https://api.github.com" + path,
+                                 headers={"Accept": "application/vnd.github+json",
+                                          "User-Agent": "krypto-shesha-status"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.load(r), r.status
+    except urllib.error.HTTPError as e:
+        return {}, e.code
+    except Exception as e:
+        return {"_error": str(e)}, 0
+
+
 def load_renders():
     out = {}
     path = "/tmp/dash/renders.ndjson"
@@ -149,7 +162,97 @@ def main():
     if not deploy_ok:
         breakage.append("primary host not serving")
 
+    # ---- live blueprint: read the repos that belong to the terminal ----
+    # A repo counts as terminal code only if its name says so. Generic word matching
+    # across unrelated repos produced false positives (a clinic route.ts is not our API),
+    # so the blueprint stays empty until real terminal code exists.
+    PATTERNS = {
+        "Order flow": ["orderflow", "order_flow", "depth", "tape", "footprint", "cvd", "liquidations"],
+        "Derivatives and options": ["funding", "basis", "openinterest", "open_interest", "options", "skew", "volsurface"],
+        "On-chain and ETF flows": ["onchain", "on_chain", "etf", "whales"],
+        "Gold": ["gold", "paxg", "xaut", "comex", "mcx", "cot"],
+        "Macro": ["macro", "dxy", "yields"],
+        "News": ["news", "rss", "wires"],
+        "AI analyst": ["analyst", "assistant", "llm", "prompts"],
+        "Portfolio and risk": ["portfolio", "risk", "positions", "var_"],
+        "Backtesting": ["backtest", "replay"],
+        "Alerts": ["alerts", "rules", "notify"],
+        "API": ["instrumentmaster", "venue", "composite", "adapters"],
+    }
+    CODE_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".sql", ".c", ".cpp", ".h", ".java", ".toml"}
+    KEY = ("krypto", "shesha", "terminal")
+
+    listing, _ = gh("/user/repos?per_page=100&affiliation=owner")
+    repos, seen = [], set()
+    for r in (listing if isinstance(listing, list) else []):
+        if r.get("full_name") and r["full_name"] not in seen:
+            seen.add(r["full_name"]); repos.append(r)
+    anon, _ = gh_anon("/users/%s/repos?per_page=100" % OWNER)
+    for r in (anon if isinstance(anon, list) else []):
+        if r.get("full_name") and r["full_name"] not in seen:
+            seen.add(r["full_name"]); repos.append(r)
+
+    terminal = [r for r in repos if any(k in r["name"].lower() for k in KEY)]
+    scan, evidence = [], {m["name"]: [] for m in json.load(open(os.path.join(ROOT, "plan.json")))["modules"]}
+    for r in terminal:
+        name, br = r["name"], (r.get("default_branch") or "main")
+        tree, tcode = gh("/repos/%s/%s/git/trees/%s?recursive=1" % (OWNER, name, br))
+        paths = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"] if isinstance(tree, dict) else []
+        if tcode != 200:
+            scan.append({"name": name, "language": r.get("language"), "files": None,
+                         "pushed_at": r.get("pushed_at"), "note": "tree not readable"})
+            continue
+        code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT and "/." not in x]
+        scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),
+                     "pushed_at": r.get("pushed_at"), "url": r.get("html_url")})
+        toks = [(x, set(re.split(r"[^a-z0-9]+", x.lower()))) for x in code_paths]
+        for mod, keys in PATTERNS.items():
+            for path, tk in toks:
+                if any(k in tk for k in keys):
+                    evidence[mod].append("%s/%s" % (name, path))
+
+    plan = json.load(open(os.path.join(ROOT, "plan.json")))
+    blueprint = {
+        "scanned": len(terminal),
+        "watched": len(repos),
+        "scanned_at": NOW.astimezone(IST).strftime("%H:%M IST"),
+        "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
+        "repos": scan,
+        "modules": [{"name": m["name"], "verdict": m["verdict"], "files": len(evidence.get(m["name"], [])),
+                     "sample": evidence.get(m["name"], [])[:3]} for m in plan["modules"]],
+        "spine_files": len(evidence.get("API", [])),
+    }
+    snap_path = os.path.join(ROOT, "blueprint-snapshot.json")
+    prev = None
+    if os.path.exists(snap_path):
+        try:
+            prev = json.load(open(snap_path))
+        except Exception:
+            prev = None
+    diff = []
+    if prev:
+        prev_mods = {m["name"]: m["files"] for m in prev.get("modules", [])}
+        for m in blueprint["modules"]:
+            was = prev_mods.get(m["name"])
+            if was is None:
+                diff.append("+ module %s" % m["name"])
+            elif was != m["files"]:
+                diff.append("%s %s: %d -> %d files" % ("+" if m["files"] > was else "-", m["name"], was, m["files"]))
+        prev_repos, now_repos = {r["name"] for r in prev.get("repos", [])}, {r["name"] for r in scan}
+        for n in sorted(now_repos - prev_repos):
+            diff.append("+ repo %s" % n)
+        for n in sorted(prev_repos - now_repos):
+            diff.append("- repo %s" % n)
+        blueprint["since"] = prev.get("scanned_at")
+    else:
+        blueprint["since"] = None
+        diff.append("first scan: baseline recorded")
+    blueprint["diff"] = diff
+    json.dump({"scanned_at": blueprint["scanned_at"], "repos": scan, "modules": blueprint["modules"]},
+              open(snap_path, "w"), indent=1)
+
     data = {
+        "blueprint": blueprint,
         "generated_at": iso(NOW),
         "generated_at_ist": NOW.astimezone(IST).strftime("%d %b %Y, %I:%M %p IST"),
         "stale_after_minutes": 300,

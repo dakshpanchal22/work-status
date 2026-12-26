@@ -306,7 +306,7 @@ function render(){
   if(stale){
     banner.className = "banner on";
     banner.textContent = "";
-    banner.appendChild(h("b","STALE. "));
+    banner.appendChild(h("b",null,"STALE. "));
     banner.appendChild(document.createTextNode("The generator last ran " + mins(age) + " ago (" + (DATA.generated_at_ist||"?") + "), past its " + Math.round((DATA.stale_after_minutes||300)/60) + "-hour limit. What you see below is that old."));
   } else {
     banner.className = "banner";

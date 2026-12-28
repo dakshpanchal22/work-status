@@ -4,7 +4,7 @@
   "since": "2026-12-26T19:14:00+05:30",
   "note": "He said \"leave this all\" and moved his whole focus to the algo, so the terminal agents were told to hold. Nothing is expected to move here until he moves focus back.",
   "set_by": "main, 26 Dec 7:14 PM IST",
-  "last_push_age_minutes": 3399,
+  "last_push_age_minutes": 3579,
   "newest_agent_age_minutes": null,
   "quiet_hours": null,
   "stalled": false
@@ -12,7 +12,7 @@
  "blueprint": {
   "scanned": 2,
   "watched": 11,
-  "scanned_at": "22:18 IST",
+  "scanned_at": "01:17 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
    {
@@ -99,11 +99,11 @@
    }
   ],
   "spine_files": 0,
-  "since": "19:17 IST",
+  "since": "22:18 IST",
   "diff": []
  },
- "generated_at": "2026-12-28T16:48:15Z",
- "generated_at_ist": "28 Dec 2026, 10:18 PM IST",
+ "generated_at": "2026-12-28T19:47:47Z",
+ "generated_at_ist": "29 Dec 2026, 01:17 AM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -125,7 +125,7 @@
   "tests": "none \u2014 nothing shipped",
   "build": "v1 in design: scope and data done, architecture next",
   "breakage": [],
-  "checked_at": "22:18 IST"
+  "checked_at": "01:17 IST"
  },
  "agents": [
   {

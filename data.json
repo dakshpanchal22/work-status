@@ -4,15 +4,15 @@
   "since": "2027-01-01T12:03:00+05:30",
   "note": "His words at 12:03 PM IST: \"leave this krypto shesha and all\". Nothing is being built on the terminal. Last push to shesha was 12:03 PM IST, which is where the work stopped.",
   "set_by": "main, 01 Jan 1:24 PM IST",
-  "last_push_age_minutes": 800,
-  "newest_agent_age_minutes": null,
-  "quiet_hours": null,
+  "last_push_age_minutes": 980,
+  "newest_agent_age_minutes": 164,
+  "quiet_hours": 2.7,
   "stalled": false
  },
  "blueprint": {
   "scanned": 4,
   "watched": 17,
-  "scanned_at": "01:23 IST",
+  "scanned_at": "04:24 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
    {
@@ -121,11 +121,11 @@
    }
   ],
   "spine_files": 1,
-  "since": "22:23 IST",
+  "since": "01:23 IST",
   "diff": []
  },
- "generated_at": "2027-01-01T19:53:50Z",
- "generated_at_ist": "02 Jan 2027, 01:23 AM IST",
+ "generated_at": "2027-01-01T22:54:03Z",
+ "generated_at_ist": "02 Jan 2027, 04:24 AM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -177,15 +177,15 @@
    "url": "https://github.com/dakshpanchal22/shesha/commit/d1ba78d9da1c41c28b64e0622b7c510434e1a409"
   },
   "breakage": [],
-  "checked_at": "01:23 IST"
+  "checked_at": "04:24 IST"
  },
  "agents": [
   {
    "name": "Shesha docs and architecture",
    "role": "documentation",
    "doing": "You own the documentation and architecture for Krypto Shesha, the total system he is building, run like a software company.",
-   "last_active": null,
-   "age_minutes": null,
+   "last_active": "2027-01-01T20:10:00Z",
+   "age_minutes": 164,
    "state": "held"
   },
   {

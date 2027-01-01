@@ -1,12 +1,12 @@
 {
- "scanned_at": "10:27 IST",
+ "scanned_at": "10:30 IST",
  "repos": [
   {
    "name": "shesha",
-   "language": null,
-   "files": 0,
-   "pushed_at": "2027-01-01T04:50:38Z",
-   "note": "empty repo, no commits yet",
+   "language": "JavaScript",
+   "files": 3,
+   "pushed_at": "2027-01-01T04:57:48Z",
+   "url": "https://github.com/dakshpanchal22/shesha",
    "private": false
   },
   {
@@ -15,6 +15,7 @@
    "files": 0,
    "pushed_at": "2026-12-26T08:25:21Z",
    "note": "empty repo, no commits yet",
+   "url": "https://github.com/dakshpanchal22/shesha-blueprint",
    "private": false
   },
   {
@@ -31,6 +32,7 @@
    "files": 0,
    "pushed_at": "2026-12-26T06:43:44Z",
    "note": "private repo; the dashboard token cannot read it, so its file count is unknown",
+   "url": "https://github.com/dakshpanchal22/shesha-engine",
    "private": true
   }
  ],

@@ -266,7 +266,7 @@ def main():
                 note = "empty repo, no commits yet" if tcode in (404, 409) else "tree not readable with this token"
             scan.append({"name": name, "language": r.get("language"), "files": 0,
                          "pushed_at": r.get("pushed_at"), "note": note,
-                         "private": name in private_repos})
+                         "url": r.get("html_url"), "private": name in private_repos})
             continue
         code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT and "/." not in x]
         scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),

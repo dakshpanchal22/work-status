@@ -321,7 +321,7 @@ function render(){
   const trk=l.track||{};
   const rows=[
     ['track',trk.state==='parked'?('parked since '+(trk.set_by||'').replace('main, ','')):(trk.stalled?('quiet '+(trk.quiet_hours||'?')+'h, not marked parked'):'active'),trk.state==='parked'?'':(trk.stalled?'bad':'good')],
-    ['repo',eng.repo?(eng.repo.exists?eng.repo.url:'krypto-shesha — does not exist'):'-',eng.repo&&eng.repo.exists?'good':'bad'],
+    ['repo',eng.repo?(eng.repo.exists?(eng.repo.name+(eng.repo.code_repo&&eng.repo.code_repo!==eng.repo.name?' (code in '+eng.repo.code_repo+')':'')):'krypto-shesha — does not exist'):'-',eng.repo&&eng.repo.exists?'good':'bad'],
     ['repo note',eng.repo?eng.repo.note:'-',eng.repo&&eng.repo.exists?'':'bad'],
     ['last push',eng.repo&&eng.repo.pushed_at?eng.repo.pushed_at:'-',''],
     ['other repos',(eng.repo&&eng.repo.others&&eng.repo.others.length)?eng.repo.others.join(' · '):'-',''],
@@ -347,7 +347,7 @@ function render(){
     const nm=el('span','nm',a.name);
     if(a.role) nm.append(el('em',null,a.role));
     w.append(nm);
-    w.append(el('span','wh',a.age_minutes===null?'no report':mins(a.age_minutes)+' ago'));
+    w.append(el('span','wh',a.age_minutes===null?'no report':(mins(a.age_minutes)==='now'?'just now':mins(a.age_minutes)+' ago')));
     w.append(el('span','do',a.doing||''));
     ag.append(w);
   });

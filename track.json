@@ -1,6 +1,6 @@
 {
-  "state": "parked",
-  "since": "2026-12-26T19:14:00+05:30",
-  "note": "He said \"leave this all\" and moved his whole focus to the algo, so the terminal agents were told to hold. Nothing is expected to move here until he moves focus back.",
-  "set_by": "main, 26 Dec 7:14 PM IST"
+  "state": "active",
+  "since": "2027-01-01T10:18:00+05:30",
+  "note": "Resumed 01 Jan 10:18 AM IST on his Telegram message to start Krypto Shesha again. New repo shesha created 10:20 AM IST; build, verification and documentation owners are running. Stall rule applies again: 3 hours of silence on a working track gets reported.",
+  "set_by": "main, 01 Jan 10:26 AM IST"
 }

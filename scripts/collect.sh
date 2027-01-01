@@ -13,6 +13,8 @@ for id in $(jq -r '.todos[].id' "$D/open_todos.json"); do
   echo >> "$D/renders.ndjson"
 done
 tools tasks list --with-cost --json > "$D/tasks.json"
+# private repos are invisible to the scoped token; the connected integration sees them
+tools github list-repos --limit 100 --json > "$D/gh_repos.json" || echo '{"repos":[]}' > "$D/gh_repos.json"
 
-tools workspace put --path "$D/open_todos.json" "$D/renders.ndjson" "$D/tasks.json" >/dev/null
+tools workspace put --path "$D/open_todos.json,$D/renders.ndjson,$D/tasks.json,$D/gh_repos.json" >/dev/null
 echo "collected $(jq '.todos|length' "$D/open_todos.json") open todos, $(wc -l < "$D/renders.ndjson") render lines"

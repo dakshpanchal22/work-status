@@ -94,6 +94,7 @@ section > h2 em{font-style:normal;color:var(--dim);letter-spacing:.04em}
 .agents .a{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 8px;border-top:1px solid var(--rule)}
 .agents .a:first-child{border-top:0}
 .agents .nm{font-size:11.5px;font-weight:600}
+.agents .nm em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:0 4px;margin-left:6px;vertical-align:1px}
 .agents .wh{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
 .agents .do{grid-column:1/3;font-size:10.5px;color:var(--mut);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .mv .m{padding:6px 8px;border-top:1px solid var(--rule)}
@@ -323,6 +324,7 @@ function render(){
     ['repo',eng.repo?(eng.repo.exists?eng.repo.url:'krypto-shesha — does not exist'):'-',eng.repo&&eng.repo.exists?'good':'bad'],
     ['repo note',eng.repo?eng.repo.note:'-',eng.repo&&eng.repo.exists?'':'bad'],
     ['last push',eng.repo&&eng.repo.pushed_at?eng.repo.pushed_at:'-',''],
+    ['other repos',(eng.repo&&eng.repo.others&&eng.repo.others.length)?eng.repo.others.join(' · '):'-',''],
     ['deploy',eng.deploy?(eng.deploy.host+' · '+(eng.deploy.ok?'serving':'down')):'-',eng.deploy&&eng.deploy.ok?'good':'bad'],
     ['engine',eng.engine?(eng.engine.ok?'serving':'down'):'-',eng.engine&&eng.engine.ok?'good':'bad'],
     ['tests',eng.tests||'none','bad'],
@@ -342,7 +344,9 @@ function render(){
   if(!agents.length) ag.append(el('div','a')).append(el('span','do','no Krypto Shesha agent visible'));
   agents.forEach(a=>{
     const w=el('div','a');
-    w.append(el('span','nm',a.name));
+    const nm=el('span','nm',a.name);
+    if(a.role) nm.append(el('em',null,a.role));
+    w.append(nm);
     w.append(el('span','wh',a.age_minutes===null?'no report':mins(a.age_minutes)+' ago'));
     w.append(el('span','do',a.doing||''));
     ag.append(w);

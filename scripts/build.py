@@ -123,6 +123,7 @@ def load_renders():
 
 def main():
     KEY = ("krypto", "shesha", "terminal")
+    NOT_TERMINAL = ("groups",)  # shesha-groups is a different project
     todos = load_renders()
     try:
         tasks = json.load(open("/tmp/dash/tasks.json"))
@@ -131,16 +132,42 @@ def main():
         errors.append("agent list unreadable")
 
     # agents attached to the terminal track
+    # Owners: he wants the terminal run like a company with separate build, verification
+    # and documentation owners, so each agent carries its role on the page.
+    TRACK_PHRASES = ("krypto shesha", "shesha verification", "shesha docs", "shesha engine",
+                     "shesha terminal", "shesha resumed", "shesha system blueprint")
+    def _role(name, text):
+        # role comes from the agent's own name first; the task text mentions "build"
+        # inside the docs and verification briefs too, which mislabels them.
+        for src in (name, text):
+            if "verification" in src or "verify" in src:
+                return "verification"
+            if any(k in src for k in ("docs", "documentation", "blueprint")):
+                return "documentation"
+            if any(k in src for k in ("engine", "terminal", "build", "resumed", "spine")):
+                return "build"
+            if "architecture" in src:
+                return "documentation"
+        return "coordination"
+
+    # off-track agents that merely mention Krypto Shesha in passing (branding, the Delta desk)
+    OFF_TRACK = ("linkedin", "desk", "delta", "algo", "quant", "startup", "internship", "youtube")
+
     agents = []
     for a in (tasks.get("task_agents") or []):
         linked = [lt["id"] for lt in (a.get("linked_todos") or [])]
         text = ((a.get("name") or "") + " " + (a.get("task") or "")).lower()
-        if CTO_TODO in linked or "krypto" in (a.get("name") or "").lower():
-            la = parse_iso(a.get("last_active"))
-            agents.append({"name": a.get("name") or "agent",
-                           "doing": (a.get("task") or "").strip().split("\n")[0][:220],
-                           "last_active": iso(la), "age_minutes": age_minutes(la),
-                           "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle"})
+        nm_low = (a.get("name") or "").lower()
+        off = any(k in nm_low for k in OFF_TRACK)
+        on_track = (not off) and (CTO_TODO in linked or any(ph in text for ph in TRACK_PHRASES))
+        if not on_track:
+            continue
+        la = parse_iso(a.get("last_active"))
+        agents.append({"name": a.get("name") or "agent",
+                       "role": _role(nm_low, text),
+                       "doing": (a.get("task") or "").strip().split("\n")[0][:220],
+                       "last_active": iso(la), "age_minutes": age_minutes(la),
+                       "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle"})
     agents.sort(key=lambda x: x["last_active"] or "", reverse=True)
 
     # every repo he owns, for the blueprint and the terminal-repo lookup
@@ -153,6 +180,29 @@ def main():
     for r in (anon if isinstance(anon, list) else []):
         if r.get("full_name") and r["full_name"] not in seen:
             seen.add(r["full_name"]); repos.append(r)
+
+    # The scoped token and anonymous reads both miss private repos, which would make the
+    # page read as complete while half the project is invisible. The collector pulls the
+    # full owner list through the connected GitHub integration and we merge it here.
+    try:
+        extra = json.load(open("/tmp/dash/gh_repos.json"))
+    except Exception:
+        extra = {}
+        errors.append("integration repo list unreadable")
+    private_repos = set()
+    for r in (extra.get("repos") or []):
+        fn = r.get("full_name") or ""
+        if not fn:
+            continue
+        nm = fn.split("/")[-1]
+        if r.get("private"):
+            private_repos.add(nm)
+        if fn in seen:
+            continue
+        seen.add(fn)
+        repos.append({"full_name": fn, "name": nm, "language": r.get("language"),
+                      "pushed_at": r.get("updated_at"), "html_url": r.get("html_url"),
+                      "private": bool(r.get("private"))})
 
     # terminal repo: follow whatever repo actually carries the terminal today
     def _rank(r):
@@ -200,26 +250,45 @@ def main():
     }
     CODE_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".sql", ".c", ".cpp", ".h", ".java", ".toml"}
     KEY = ("krypto", "shesha", "terminal")
+    NOT_TERMINAL = ("groups",)  # shesha-groups is a different project
 
-    terminal = [r for r in repos if any(k in r["name"].lower() for k in KEY)]
+    terminal = [r for r in repos if any(k in r["name"].lower() for k in KEY)
+                and not any(x in r["name"].lower() for x in NOT_TERMINAL)]
     scan, evidence = [], {m["name"]: [] for m in json.load(open(os.path.join(ROOT, "plan.json")))["modules"]}
     for r in terminal:
         name, br = r["name"], (r.get("default_branch") or "main")
         tree, tcode = gh("/repos/%s/%s/git/trees/%s?recursive=1" % (OWNER, name, br))
         paths = [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"] if isinstance(tree, dict) else []
         if tcode != 200:
-            note = "empty repo, no commits yet" if tcode in (404, 409) else "tree not readable with this token"
+            if name in private_repos:
+                note = "private repo; the dashboard token cannot read it, so its file count is unknown"
+            else:
+                note = "empty repo, no commits yet" if tcode in (404, 409) else "tree not readable with this token"
             scan.append({"name": name, "language": r.get("language"), "files": 0,
-                         "pushed_at": r.get("pushed_at"), "note": note})
+                         "pushed_at": r.get("pushed_at"), "note": note,
+                         "private": name in private_repos})
             continue
         code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT and "/." not in x]
         scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),
-                     "pushed_at": r.get("pushed_at"), "url": r.get("html_url")})
+                     "pushed_at": r.get("pushed_at"), "url": r.get("html_url"),
+                     "private": name in private_repos})
         toks = [(x, set(re.split(r"[^a-z0-9]+", x.lower()))) for x in code_paths]
         for mod, keys in PATTERNS.items():
             for path, tk in toks:
                 if any(k in tk for k in keys):
                     evidence[mod].append("%s/%s" % (name, path))
+
+    # the tracked repo is whichever track repo moved most recently, so a new empty repo
+    # does not leave the page pointing at a repo that has not been touched since 26 Dec
+    if scan:
+        top = sorted(scan, key=lambda x: x.get("pushed_at") or "", reverse=True)[0]
+        with_code = [x for x in scan if x.get("files")]
+        repo_state = {"exists": True, "name": top["name"], "url": top.get("url"),
+                      "pushed_at": top.get("pushed_at"), "files": top.get("files"),
+                      "note": top.get("note") or ("%d code files on the default branch" % top["files"]),
+                      "others": ["%s: %s files, last push %s" % (x["name"], x.get("files"),
+                                 (x.get("pushed_at") or "")[:10]) for x in scan if x["name"] != top["name"]],
+                      "code_repo": (with_code[0]["name"] if with_code else None)}
 
     plan = json.load(open(os.path.join(ROOT, "plan.json")))
     blueprint = {

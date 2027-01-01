@@ -248,7 +248,8 @@ def main():
         "Alerts": ["alerts", "rules", "notify"],
         "API": ["instrumentmaster", "venue", "composite", "adapters"],
     }
-    CODE_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".sql", ".c", ".cpp", ".h", ".java", ".toml"}
+    CODE_EXT = {".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".rs", ".go",
+                ".sql", ".c", ".cc", ".cpp", ".h", ".java", ".toml"}
     KEY = ("krypto", "shesha", "terminal")
     NOT_TERMINAL = ("groups",)  # shesha-groups is a different project
 
@@ -268,14 +269,18 @@ def main():
                          "pushed_at": r.get("pushed_at"), "note": note,
                          "url": r.get("html_url"), "private": name in private_repos})
             continue
-        code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT and "/." not in x]
+        SKIP = ("node_modules/", "vendor/", "dist/", "build/", ".next/")
+        code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT
+                      and "/." not in x and not x.startswith(".") and not x.startswith(SKIP)]
         scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),
                      "pushed_at": r.get("pushed_at"), "url": r.get("html_url"),
                      "private": name in private_repos})
-        toks = [(x, set(re.split(r"[^a-z0-9]+", x.lower()))) for x in code_paths]
+        # substring, not whole-token: a file called venues.js carries the venue adapter,
+        # and exact-token matching silently reported the module as missing.
+        low = [(x, x.lower()) for x in code_paths]
         for mod, keys in PATTERNS.items():
-            for path, tk in toks:
-                if any(k in tk for k in keys):
+            for path, lp in low:
+                if any(k in lp for k in keys):
                     evidence[mod].append("%s/%s" % (name, path))
 
     # the tracked repo is whichever track repo moved most recently, so a new empty repo
@@ -318,6 +323,12 @@ def main():
             elif was != m["files"]:
                 diff.append("%s %s: %d -> %d files" % ("+" if m["files"] > was else "-", m["name"], was, m["files"]))
         prev_repos, now_repos = {r["name"] for r in prev.get("repos", [])}, {r["name"] for r in scan}
+        prev_files = {r["name"]: r.get("files", 0) for r in prev.get("repos", [])}
+        for r in scan:
+            was = prev_files.get(r["name"])
+            if was is not None and was != r.get("files", 0):
+                diff.append("%s %s: %d -> %d files" % ("+" if r.get("files", 0) > was else "-",
+                                                       r["name"], was, r.get("files", 0)))
         for n in sorted(now_repos - prev_repos):
             diff.append("+ repo %s" % n)
         for n in sorted(prev_repos - now_repos):

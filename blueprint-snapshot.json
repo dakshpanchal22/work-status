@@ -1,11 +1,11 @@
 {
- "scanned_at": "10:30 IST",
+ "scanned_at": "13:23 IST",
  "repos": [
   {
    "name": "shesha",
    "language": "JavaScript",
-   "files": 3,
-   "pushed_at": "2027-01-01T04:57:48Z",
+   "files": 8,
+   "pushed_at": "2027-01-01T06:33:47Z",
    "url": "https://github.com/dakshpanchal22/shesha",
    "private": false
   },
@@ -21,7 +21,7 @@
   {
    "name": "shesha-terminal",
    "language": "TypeScript",
-   "files": 8,
+   "files": 15,
    "pushed_at": "2026-12-26T08:09:15Z",
    "url": "https://github.com/dakshpanchal22/shesha-terminal",
    "private": false
@@ -100,8 +100,10 @@
   {
    "name": "API",
    "verdict": "later",
-   "files": 0,
-   "sample": []
+   "files": 1,
+   "sample": [
+    "shesha/worker/src/venues.js"
+   ]
   }
  ]
 }

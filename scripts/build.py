@@ -167,7 +167,7 @@ def main():
                        "role": _role(nm_low, text),
                        "doing": (a.get("task") or "").strip().split("\n")[0][:220],
                        "last_active": iso(la), "age_minutes": age_minutes(la),
-                       "state": "working" if la and (NOW - la).total_seconds() < 5400 else "idle"})
+                       "state": "working" if (la and (NOW - la).total_seconds() < 5400) else "idle"})
     agents.sort(key=lambda x: x["last_active"] or "", reverse=True)
 
     # every repo he owns, for the blueprint and the terminal-repo lookup
@@ -255,6 +255,14 @@ def main():
 
     terminal = [r for r in repos if any(k in r["name"].lower() for k in KEY)
                 and not any(x in r["name"].lower() for x in NOT_TERMINAL)]
+
+    def is_test_path(path):
+        lp = "/" + path.lower()
+        if any(k in lp for k in ("/test/", "/tests/", "/__tests__/", "/spec/", ".test.", ".spec.", "_test.")):
+            return True
+        return os.path.basename(path).lower().startswith("test_")
+
+    repo_facts = {}
     scan, evidence = [], {m["name"]: [] for m in json.load(open(os.path.join(ROOT, "plan.json")))["modules"]}
     for r in terminal:
         name, br = r["name"], (r.get("default_branch") or "main")
@@ -272,6 +280,12 @@ def main():
         SKIP = ("node_modules/", "vendor/", "dist/", "build/", ".next/")
         code_paths = [x for x in paths if os.path.splitext(x)[1] in CODE_EXT
                       and "/." not in x and not x.startswith(".") and not x.startswith(SKIP)]
+        # tests and CI are counted from the files that exist, never typed into the page
+        real = [x for x in paths if not x.startswith(SKIP) and "/node_modules/" not in x]
+        tfiles = [x for x in real if is_test_path(x)]
+        wfiles = [x for x in real if x.startswith(".github/workflows/") and x.endswith((".yml", ".yaml"))]
+        repo_facts[name] = {"tests": len(tfiles), "workflows": len(wfiles),
+                            "test_sample": tfiles[:3]}
         scan.append({"name": name, "language": r.get("language"), "files": len(code_paths),
                      "pushed_at": r.get("pushed_at"), "url": r.get("html_url"),
                      "private": name in private_repos})
@@ -282,6 +296,50 @@ def main():
             for path, lp in low:
                 if any(k in lp for k in keys):
                     evidence[mod].append("%s/%s" % (name, path))
+
+    # CI runs and newest commit, read from GitHub rather than written by hand
+    test_files = sum(f["tests"] for f in repo_facts.values())
+    workflows = sum(f["workflows"] for f in repo_facts.values())
+    last_run, last_commit = None, None
+    for nm in [r["name"] for r in terminal]:
+        runs, rc = gh_anon("/repos/%s/%s/actions/runs?per_page=1" % (OWNER, nm))
+        for run in ((runs or {}).get("workflow_runs") or []) if isinstance(runs, dict) else []:
+            cand = {"repo": nm, "conclusion": run.get("conclusion"), "status": run.get("status"),
+                    "when": run.get("updated_at") or run.get("created_at"),
+                    "url": run.get("html_url"), "name": (run.get("name") or "")[:60]}
+            if last_run is None or (cand["when"] or "") > (last_run["when"] or ""):
+                last_run = cand
+        cm, cc = gh_anon("/repos/%s/%s/commits?per_page=1" % (OWNER, nm))
+        if isinstance(cm, list) and cm:
+            c0 = cm[0]
+            cand = {"repo": nm, "sha": (c0.get("sha") or "")[:7],
+                    "message": ((c0.get("commit") or {}).get("message") or "").split("\n")[0][:120],
+                    "when": ((c0.get("commit") or {}).get("author") or {}).get("date"),
+                    "url": c0.get("html_url")}
+            if last_commit is None or (cand["when"] or "") > (last_commit["when"] or ""):
+                last_commit = cand
+
+    if test_files == 0 and workflows == 0:
+        tests_summary = "no test files and no CI workflows in %d terminal repos" % len(terminal)
+        tests_state = "bad"
+    elif test_files == 0:
+        tests_summary = "no test files; %d CI workflow%s configured" % (workflows, "" if workflows == 1 else "s")
+        tests_state = "bad"
+    elif last_run and last_run.get("conclusion"):
+        tests_summary = "%d test files, %d workflow%s; last CI run %s" % (
+            test_files, workflows, "" if workflows == 1 else "s", last_run["conclusion"])
+        tests_state = "good" if last_run["conclusion"] == "success" else "bad"
+    else:
+        tests_summary = "%d test files, %d workflow%s; no CI run recorded" % (
+            test_files, workflows, "" if workflows == 1 else "s")
+        tests_state = "wait"
+    if workflows == 0 and last_run and "pages" in (last_run.get("name") or "").lower():
+        tests_summary += "; the only runs are GitHub Pages deploys, not tests"
+    tests_state_out = {"summary": tests_summary, "state": tests_state,
+                       "files": test_files, "workflows": workflows,
+                       "by_repo": {k: v["tests"] for k, v in repo_facts.items()},
+                       "sample": [x for f in repo_facts.values() for x in f["test_sample"]][:5],
+                       "last_run": last_run}
 
     # the tracked repo is whichever track repo moved most recently, so a new empty repo
     # does not leave the page pointing at a repo that has not been touched since 26 Dec
@@ -346,7 +404,11 @@ def main():
         track = json.load(open(os.path.join(ROOT, "track.json")))
     except Exception:
         track = {"state": "unknown", "note": "no track.json"}
-    parked = (track.get("state") == "parked")
+    parked = track.get("state") in ("parked", "paused")
+    if parked:
+        # a held track has no working owners, whatever their last report time says
+        for a in agents:
+            a["state"] = "held"
     newest_agent = max([a["age_minutes"] for a in agents if a.get("age_minutes") is not None], default=None)
     last_push_age = None
     lp = parse_iso(repo_state.get("pushed_at") or "")
@@ -370,8 +432,11 @@ def main():
             "repo": repo_state,
             "deploy": {"host": "vercel", "url": deploy_url, "ok": deploy_ok},
             "engine": {"url": engine_url, "ok": engine_ok},
-            "tests": "none — nothing shipped",
-            "build": "v1 in design: scope and data done, architecture next",
+            "tests": tests_state_out,
+            "build": {"text": (("%s %s" % (last_commit["repo"], last_commit["sha"])) if last_commit else "no commits in any terminal repo"),
+                      "message": (last_commit or {}).get("message"),
+                      "when": (last_commit or {}).get("when"),
+                      "url": (last_commit or {}).get("url")},
             "breakage": breakage,
             "checked_at": NOW.astimezone(IST).strftime("%H:%M IST"),
         },

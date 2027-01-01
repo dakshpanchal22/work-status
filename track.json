@@ -1,6 +1,6 @@
 {
-  "state": "active",
-  "since": "2027-01-01T10:18:00+05:30",
-  "note": "Resumed 01 Jan 10:18 AM IST on his Telegram message to start Krypto Shesha again. New repo shesha created 10:20 AM IST; build, verification and documentation owners are running. Stall rule applies again: 3 hours of silence on a working track gets reported.",
-  "set_by": "main, 01 Jan 10:26 AM IST"
+  "state": "paused",
+  "since": "2027-01-01T12:03:00+05:30",
+  "note": "His words at 12:03 PM IST: \"leave this krypto shesha and all\". Nothing is being built on the terminal. Last push to shesha was 12:03 PM IST, which is where the work stopped.",
+  "set_by": "main, 01 Jan 1:24 PM IST"
 }

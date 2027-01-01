@@ -221,6 +221,7 @@ function render(){
   if(eng.repo&&eng.repo.exists===false) hs.append(el('span','tag warn','TERMINAL REPO MISSING'));
   const tr=l.track||{};
   if(tr.state==='parked') hs.append(el('span','tag parked','PARKED'));
+  else if(tr.state==='paused') hs.append(el('span','tag parked','PAUSED'));
   else if(tr.stalled) hs.append(el('span','tag warn','QUIET '+(tr.quiet_hours||'?')+'H'));
   if(eng.deploy&&eng.deploy.ok) hs.append(el('span','tag ok','LIVE'));
 
@@ -320,15 +321,16 @@ function render(){
   const eg=document.getElementById('eng'); eg.textContent='';
   const trk=l.track||{};
   const rows=[
-    ['track',trk.state==='parked'?('parked since '+(trk.set_by||'').replace('main, ','')):(trk.stalled?('quiet '+(trk.quiet_hours||'?')+'h, not marked parked'):'active'),trk.state==='parked'?'':(trk.stalled?'bad':'good')],
+    ['track',(trk.state==='parked'||trk.state==='paused')?(trk.state+' since '+(trk.set_by||'').replace('main, ','')):(trk.stalled?('quiet '+(trk.quiet_hours||'?')+'h, not marked '+trk.state):trk.state),(trk.state==='parked'||trk.state==='paused')?'':(trk.stalled?'bad':'good')],
     ['repo',eng.repo?(eng.repo.exists?(eng.repo.name+(eng.repo.code_repo&&eng.repo.code_repo!==eng.repo.name?' (code in '+eng.repo.code_repo+')':'')):'krypto-shesha — does not exist'):'-',eng.repo&&eng.repo.exists?'good':'bad'],
     ['repo note',eng.repo?eng.repo.note:'-',eng.repo&&eng.repo.exists?'':'bad'],
     ['last push',eng.repo&&eng.repo.pushed_at?eng.repo.pushed_at:'-',''],
     ['other repos',(eng.repo&&eng.repo.others&&eng.repo.others.length)?eng.repo.others.join(' · '):'-',''],
     ['deploy',eng.deploy?(eng.deploy.host+' · '+(eng.deploy.ok?'serving':'down')):'-',eng.deploy&&eng.deploy.ok?'good':'bad'],
     ['engine',eng.engine?(eng.engine.ok?'serving':'down'):'-',eng.engine&&eng.engine.ok?'good':'bad'],
-    ['tests',eng.tests||'none','bad'],
-    ['build',eng.build||'-','']
+    ['tests',(eng.tests&&eng.tests.summary)||'-',(eng.tests&&eng.tests.state)||''],
+    ['last commit',(eng.build&&eng.build.text)||'-',''],
+    ['commit msg',(eng.build&&eng.build.message)||'-','']
   ];
   rows.forEach(([k,v,c])=>{eg.append(el('dt',null,k));eg.append(el('dd',c||null,v));});
   if(eng.breakage&&eng.breakage.length){
@@ -352,8 +354,8 @@ function render(){
     ag.append(w);
   });
   const trk2=l.track||{};
-  document.getElementById('agcount').textContent=(trk2.state==='parked')?'parked, holding':(agents.filter(a=>a.state==='working').length+' working');
-  if(trk2.state==='parked'&&trk2.note){
+  document.getElementById('agcount').textContent=(trk2.state==='parked'||trk2.state==='paused')?(trk2.state+', holding'):(agents.filter(a=>a.state==='working').length+' working');
+  if((trk2.state==='parked'||trk2.state==='paused')&&trk2.note){
     const n=el('div','a'); n.style.gridTemplateColumns='1fr';
     const d=el('span','do',trk2.note); d.style.webkitLineClamp='3';
     n.append(d); ag.prepend(n);

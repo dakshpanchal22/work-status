@@ -1,18 +1,18 @@
 {
  "track": {
-  "state": "active",
-  "since": "2027-01-01T10:18:00+05:30",
-  "note": "Resumed 01 Jan 10:18 AM IST on his Telegram message to start Krypto Shesha again. New repo shesha created 10:20 AM IST; build, verification and documentation owners are running. Stall rule applies again: 3 hours of silence on a working track gets reported.",
-  "set_by": "main, 01 Jan 10:26 AM IST",
-  "last_push_age_minutes": 80,
-  "newest_agent_age_minutes": 80,
-  "quiet_hours": 1.3,
+  "state": "paused",
+  "since": "2027-01-01T12:03:00+05:30",
+  "note": "His words at 12:03 PM IST: \"leave this krypto shesha and all\". Nothing is being built on the terminal. Last push to shesha was 12:03 PM IST, which is where the work stopped.",
+  "set_by": "main, 01 Jan 1:24 PM IST",
+  "last_push_age_minutes": 81,
+  "newest_agent_age_minutes": 81,
+  "quiet_hours": 1.4,
   "stalled": false
  },
  "blueprint": {
   "scanned": 4,
   "watched": 17,
-  "scanned_at": "13:23 IST",
+  "scanned_at": "13:24 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
    {
@@ -121,15 +121,11 @@
    }
   ],
   "spine_files": 1,
-  "since": "13:23 IST",
-  "diff": [
-   "+ API: 0 -> 1 files",
-   "+ shesha: 6 -> 8 files",
-   "+ shesha-terminal: 8 -> 15 files"
-  ]
+  "since": "13:24 IST",
+  "diff": []
  },
- "generated_at": "2027-01-01T07:53:23Z",
- "generated_at_ist": "01 Jan 2027, 01:23 PM IST",
+ "generated_at": "2027-01-01T07:54:29Z",
+ "generated_at_ist": "01 Jan 2027, 01:24 PM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -155,10 +151,33 @@
    "url": "https://krypto-shesha-engine.dakshp5455.workers.dev/",
    "ok": true
   },
-  "tests": "none \u2014 nothing shipped",
-  "build": "v1 in design: scope and data done, architecture next",
+  "tests": {
+   "summary": "no test files and no CI workflows in 4 terminal repos; the only runs are GitHub Pages deploys, not tests",
+   "state": "bad",
+   "files": 0,
+   "workflows": 0,
+   "by_repo": {
+    "shesha": 0,
+    "shesha-terminal": 0
+   },
+   "sample": [],
+   "last_run": {
+    "repo": "shesha",
+    "conclusion": "success",
+    "status": "completed",
+    "when": "2027-01-01T06:34:43Z",
+    "url": "https://github.com/dakshpanchal22/shesha/actions/runs/53101251334",
+    "name": "pages build and deployment"
+   }
+  },
+  "build": {
+   "text": "shesha d1ba78d",
+   "message": "docs: handover note (project paused 1 Jan 2027)",
+   "when": "2027-01-01T06:33:47Z",
+   "url": "https://github.com/dakshpanchal22/shesha/commit/d1ba78d9da1c41c28b64e0622b7c510434e1a409"
+  },
   "breakage": [],
-  "checked_at": "13:23 IST"
+  "checked_at": "13:24 IST"
  },
  "agents": [
   {
@@ -166,24 +185,24 @@
    "role": "documentation",
    "doing": "You own the documentation and architecture for Krypto Shesha, the total system he is building, run like a software company.",
    "last_active": "2027-01-01T07:43:40Z",
-   "age_minutes": 10,
-   "state": "working"
+   "age_minutes": 11,
+   "state": "held"
   },
   {
    "name": "Shesha verification",
    "role": "verification",
    "doing": "You own verification for Krypto Shesha, the total system he is building. You are not a builder and you do not write features. You try to break what is built and you prove whether the numbers are real.",
    "last_active": "2027-01-01T06:54:29Z",
-   "age_minutes": 59,
-   "state": "working"
+   "age_minutes": 60,
+   "state": "held"
   },
   {
    "name": "Krypto Shesha resumed",
    "role": "build",
    "doing": "Handle his latest Telegram message: start Krypto Shesha again.",
    "last_active": "2027-01-01T06:33:51Z",
-   "age_minutes": 80,
-   "state": "working"
+   "age_minutes": 81,
+   "state": "held"
   },
   {
    "name": "Shesha system blueprint (graphical)",
@@ -191,7 +210,7 @@
    "doing": "Build the graphical blueprint of the whole Krypto Shesha system, generated from the real source code, that redraws itself when the code changes.",
    "last_active": null,
    "age_minutes": null,
-   "state": "idle"
+   "state": "held"
   },
   {
    "name": "Krypto Shesha terminal from scratch",
@@ -199,7 +218,7 @@
    "doing": "Build the new Krypto Shesha terminal, from zero, in a new repo of its own.",
    "last_active": null,
    "age_minutes": null,
-   "state": "idle"
+   "state": "held"
   },
   {
    "name": "Shesha engine: spine build",
@@ -207,7 +226,7 @@
    "doing": "Start the first real build of Krypto Shesha: the Rust engine and the instrument master. This is the spine that every panel in the terminal will read.",
    "last_active": null,
    "age_minutes": null,
-   "state": "idle"
+   "state": "held"
   }
  ],
  "tracker": {

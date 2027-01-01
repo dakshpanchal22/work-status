@@ -4,17 +4,24 @@
   "since": "2026-12-26T19:14:00+05:30",
   "note": "He said \"leave this all\" and moved his whole focus to the algo, so the terminal agents were told to hold. Nothing is expected to move here until he moves focus back.",
   "set_by": "main, 26 Dec 7:14 PM IST",
-  "last_push_age_minutes": 8264,
-  "newest_agent_age_minutes": null,
-  "quiet_hours": null,
+  "last_push_age_minutes": 8444,
+  "newest_agent_age_minutes": 0,
+  "quiet_hours": 0.0,
   "stalled": false
  },
  "blueprint": {
-  "scanned": 2,
-  "watched": 11,
-  "scanned_at": "07:22 IST",
+  "scanned": 3,
+  "watched": 12,
+  "scanned_at": "10:23 IST",
   "rule": "a repo counts as terminal code when its name contains krypto, shesha or terminal",
   "repos": [
+   {
+    "name": "shesha",
+    "language": null,
+    "files": 0,
+    "pushed_at": "2027-01-01T04:50:38Z",
+    "note": "empty repo, no commits yet"
+   },
    {
     "name": "shesha-blueprint",
     "language": null,
@@ -99,11 +106,13 @@
    }
   ],
   "spine_files": 0,
-  "since": "04:22 IST",
-  "diff": []
+  "since": "07:22 IST",
+  "diff": [
+   "+ repo shesha"
+  ]
  },
- "generated_at": "2027-01-01T01:52:45Z",
- "generated_at_ist": "01 Jan 2027, 07:22 AM IST",
+ "generated_at": "2027-01-01T04:53:06Z",
+ "generated_at_ist": "01 Jan 2027, 10:23 AM IST",
  "stale_after_minutes": 300,
  "engineering": {
   "repo": {
@@ -125,9 +134,16 @@
   "tests": "none \u2014 nothing shipped",
   "build": "v1 in design: scope and data done, architecture next",
   "breakage": [],
-  "checked_at": "07:22 IST"
+  "checked_at": "10:23 IST"
  },
  "agents": [
+  {
+   "name": "Krypto Shesha resumed",
+   "doing": "Handle his latest Telegram message: start Krypto Shesha again.",
+   "last_active": "2027-01-01T04:52:55Z",
+   "age_minutes": 0,
+   "state": "working"
+  },
   {
    "name": "Krypto Shesha terminal from scratch",
    "doing": "Build the new Krypto Shesha terminal, from zero, in a new repo of its own.",
